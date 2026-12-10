@@ -482,7 +482,7 @@
                     <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> A <b>Lei 14.674/2023</b> garante o direito ao <b>Auxílio-Aluguel</b> pago pelo poder público (por até 6 meses) para mulheres em situação de violência doméstica que precisam sair de casa e não têm condições financeiras. Você pode pedir isso junto com a Medida Protetiva ou na Defensoria Pública.</p>
                 </details>
 
-                <!-- NOVO CARD: LEI HENRY BOREL -->
+                <!-- LEI HENRY BOREL -->
                 <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
                     <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🧸 E se meus filhos sofrerem ameaças ou agressões? (Lei Henry Borel)</summary>
                     <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
@@ -645,7 +645,7 @@
     <div id="defensoria" class="resultado">
         <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
-            Ligue gratuitamente para <b>0800 081 0129</b> se precisar de orientação jurídica urgente.
+            Tente contato com o número <b>0800 081 0129 ou com o WhatsApp</b>. Tente ligar se precisar de orientação jurídica urgente.
         </div>
         <strong style="color: var(--color-primary);display: block; margin-bottom: 15px;">🛡️ Defensoria Pública (PE)</strong>
         <p style="display: block; margin-bottom: 10px;">Advogados gratuitos para pedidos de medida protetiva, divórcio, guarda e pensão. É seu direito ter sua autonomia. Você não precisa de provas, na medida protetiva a palavra da mulher é suficiente!<br><br>
@@ -656,10 +656,6 @@
             📞 <b>Dúvidas:</b> 0800 081 0129<br>
             📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua Cidade.
         </p>
-
-        <a href="https://api.whatsapp.com/send?phone=5581994882217&text=Ol%C3%A1%2C%20preciso%20de%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica%20do%20NUDEM." target="_blank" class="btn-whatsapp-discreto">
-            💬 Falar com o NUDEM no WhatsApp
-        </a>
 
         <a href="https://www.defensoria.pe.def.br/enderecos/capital/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">
             🔗 Ver contatos, endereços e plantão
@@ -711,7 +707,6 @@ const passosFuga = [
 ];
 
 function obterContatosSalvos() {
-    // Migração automática caso exista o formato antigo de 1 único contato
     const antigo = localStorage.getItem('contato_emergencia');
     let lista = JSON.parse(localStorage.getItem('contatos_emergencia')) || [];
     
@@ -925,7 +920,6 @@ function sairRapido() {
     }
 }
 
-// Atalho de emergência no teclado: apertar ESC duas vezes rapidamente aciona o Sair Rápido
 let ultimoEsc = 0;
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
@@ -937,11 +931,9 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-// Camuflagem da aba do navegador quando a usuária troca de janela
 window.onblur = function () { document.title = "Receita de Bolo Simples"; }
 window.onfocus = function () { document.title = "Bloco de Notas"; }
 
-// Registro do Service Worker para funcionar Offline
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js');
 }

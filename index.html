@@ -31,7 +31,7 @@
     .container { background: var(--bg-container); width: 100%; max-width: 450px; padding: 25px; margin: 0 auto; min-height: 100vh; border-top: 8px solid var(--color-primary); box-sizing: border-box; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
     
     h1 { color: var(--color-primary); margin-bottom: 5px; font-size: 1.5em; }
-    .subtitulo { font-size: 0.85em; color: #888; margin-bottom: 20px; }
+    .subtitulo { font-size: 0.85em; color: #888; margin-bottom: 20px; cursor: pointer; }
     
     .botoes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     
@@ -127,8 +127,27 @@
     }
     
     .input-contato { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    .input-busca-faq { width: 100%; padding: 10px 12px; margin-top: 12px; border: 1.5px solid #e6c2ca; border-radius: 8px; box-sizing: border-box; font-size: 0.9em; background: #fffdfd; color: var(--text-main); }
     .btn-salvar { background: var(--color-primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; font-weight: bold; }
     
+    .btn-copiar-rapido {
+        width: 100%;
+        padding: 11px 12px;
+        margin-top: 12px;
+        border-radius: 10px;
+        border: 1.5px dashed var(--color-primary);
+        background: #fffdfd;
+        color: var(--text-label);
+        font-weight: 700;
+        font-size: 0.85em;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-copiar-rapido:hover {
+        background: var(--bg-box);
+    }
+
     .link-ligar { display: block; margin-top: 10px; color: #d9534f; font-weight: bold; text-decoration: none; text-align: center; border: 2px solid #d9534f; padding: 10px; border-radius: 8px; font-size: 1.05em; }
 
     .sair { 
@@ -149,7 +168,7 @@
     
     .alerta-seguranca { margin-top: 20px; padding: 15px; border-radius: 10px; background: #fff5f5; border: 1px solid #ffcccc; color: #d9534f; font-size: 0.8em; line-height: 1.4; font-weight: 500; }
     
-    .aviso { margin-top: 30px; font-size: 0.75em; color: #999; line-height: 1.5; }
+    .aviso { margin-top: 30px; font-size: 0.75em; color: #999; line-height: 1.5; cursor: pointer; }
     .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.2em; }
     
     details { 
@@ -208,12 +227,12 @@
 </head>
 
 <body>
-<button class="sair" onclick="sairRapido()" title="Atalho: pressione ESC duas vezes">Sair rápido</button>
+<button class="sair" onclick="sairRapido()" title="Atalho: pressione ESC duas vezes ou toque duas vezes no subtítulo/rodapé">Sair rápido</button>
 
 <div class="container">
 
     <h1>🌸 Central Mulher Protegida</h1>
-    <div class="subtitulo">Rede de apoio à mulher pernambucana em situação de violência doméstica.</div>
+    <div class="subtitulo" ondblclick="sairRapido()">Rede de apoio à mulher pernambucana em situação de violência doméstica.</div>
 
     <div class="botoes-grid">
         <button class="btn sos full-width" onclick="acionarEmergencia()" style="flex-direction: column; padding: 15px !important; gap: 5px;">
@@ -264,6 +283,10 @@
         <button class="btn normal" onclick="toggle('rede')">🤝 Rede de Apoio</button>
         <button class="btn normal" onclick="toggle('varas')">🏛️ Varas de Violência (TJPE)</button>
     </div>
+
+    <button id="btnCopiarAjuda" class="btn-copiar-rapido" onclick="copiarInformacoesAjuda()">
+        📋 Copiar contatos e links essenciais de ajuda
+    </button>
 
     <!-- SEÇÃO SAÚDE -->
     <div id="saude" class="resultado">
@@ -338,7 +361,7 @@
 
         <br>
         <strong>⚠️ Importante (Lei 12.845/2013):</strong><br>
-        O atendimento de saúde é um direito seu. <b>NÃO é necessário apresentar B.O.</b> para receber os cuidados médicos.<br>
+        O atendimento de saúde é um direito seu. <b>NÃO é necessário apresentar B.O.</b> para receber os cuidados médicos. Gestantes, puérperas, idosas e pessoas com deficiência têm atendimento prioritário e acolhimento respeitoso.<br>
 
         <a href="https://portal.saude.pe.gov.br/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 10px; border-radius: 8px; display: block; text-align: center;">🔗 Site da Secretaria Estadual de Saúde (SES-PE)</a>
     
@@ -379,18 +402,23 @@
             </span>
         </div>
 
+        <div style="background: #fff9f0; padding: 12px; border-radius: 8px; border: 1px solid #ffe0b2; margin-bottom: 20px; font-size: 0.88em; color: #7a4a52; line-height: 1.5;">
+            🌸 <b>Prioridade e Acessibilidade:</b> Gestantes, puérperas, idosas e pessoas com deficiência têm direito a atendimento prioritário e respeitoso na rede de proteção e saúde. Quando o 190 não atender em Libras, use seus contatos de emergência ou o WhatsApp 180 (com suporte em Libras).
+        </div>
+
         <strong style="color: var(--color-primary);">🛑 O Ciclo e os Tipos</strong><br><br>
         
         <details>
-            <summary>🔍 Tipos (Lei Maria da Penha)</summary>
+            <summary>🔍 Tipos (Lei Maria da Penha e Perseguição)</summary>
             <p style="margin-top: 10px;">
-                • <b>Psicológica:</b> Humilhação, insultos, ameaças e controle.<br>
+                • <b>Psicológica:</b> Humilhação, insultos, ameaças, chantagem e controle.<br>
+                • <b>Perseguição (<i>Stalking</i>):</b> Vigiar, seguir na rua, no trabalho ou na escola dos filhos, ou insistir em mensagens/chamadas ameaçando sua paz ou liberdade.<br>
                 • <b>Patrimonial:</b> Quebrar bens, rasgar roupas ou tirar dinheiro.<br>
                 • <b>Física:</b> Qualquer agressão ao seu corpo.<br>
                 • <b>Sexual:</b> Forçar relação ou proibir uso de métodos que evitam gravidez.<br>
                 • <b>Moral:</b> Mentiras ou ofensas à sua honra.<br>
                 • <b>Vicária:</b> Usar pessoas ou animais que você ama para te atingir.<br>
-                • <b>Digital:</b> Expor fotos/vídeos sem autorização.
+                • <b>Digital:</b> Expor fotos/vídeos sem autorização ou rastrear você.
             </p>
         </details>
 
@@ -414,18 +442,23 @@
                 • <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
                 <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.9em; color: #004085; line-height: 1.4;">
                     <strong>📸 Dica sobre Fotos e Provas:</strong><br>
-                    Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados ou prints de ameaças</b> fortalecem muito o pedido. 
+                    Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados, registros de perseguição ou prints de ameaças</b> fortalecem muito o pedido. 
                     <br>⚠️ <b>Segurança:</b> Envie as fotos para o e-mail de alguém de confiança e apague da galeria para que ele não veja.
                 </div>
                 <br>Como Oficiala de Justiça, garanto: você tem direito a ser informada sobre cada decisão do juiz.
             </p>
         </details>
 
-        <!-- FAQ -->
-        <details style="background: white; border: 2px solid var(--color-primary); margin-top: 25px; border-radius: 10px; padding: 12px;">
+        <!-- FAQ COM BUSCA RÁPIDA -->
+        <details id="caixaFaq" style="background: white; border: 2px solid var(--color-primary); margin-top: 25px; border-radius: 10px; padding: 12px;">
             <summary style="font-size: 1.05em; color: var(--color-primary); font-weight: bold; text-align: center; cursor: pointer;">❓ Clique aqui para abrir as Dúvidas Rápidas (FAQ)</summary>
             
-            <div style="display: grid; gap: 8px; margin-top: 15px;">
+            <input type="text" id="filtroFaq" class="input-busca-faq" placeholder="🔎 Buscar dúvida (ex: filhos, casa, pensão, aluguel, pet, emprego)..." oninput="filtrarFaq()">
+            <div id="semResultadosFaq" style="display:none; text-align:center; font-size:0.85em; color:#888; padding:12px 4px;">
+                Nenhuma dúvida encontrada para esse termo. Tente palavras como <b>filhos</b>, <b>casa</b>, <b>pensão</b> ou <b>aluguel</b>.
+            </div>
+
+            <div id="listaFaq" style="display: grid; gap: 8px; margin-top: 12px;">
                 <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">👤 Como ele é avisado?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;">O <b>Oficial de Justiça</b> entrega a ordem via <b>WhatsApp ou presencialmente</b>. Ele é <b>obrigado a cumprir a distância ou se afastar</b> na hora.</p>
@@ -500,8 +533,8 @@
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">💼 Posso perder o emprego se me afastar?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Não!</b> A Lei Maria da Penha garante a <b>manutenção do seu emprego por até 6 meses</b> se o afastamento for necessário para sua segurança.</p>
+                    <summary style="font-size: 0.85em;">💼 Posso perder o emprego ou ser prejudicada no trabalho se me afastar?</summary>
+                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Não!</b> A Lei Maria da Penha garante a <b>manutenção do seu vínculo empregatício por até 6 meses</b> quando o afastamento for necessário para sua segurança, além da proteção à sua situação funcional/trabalhista (como acesso a afastamento ou transferência quando houver risco à sua integridade).</p>
                 </details>
 
                 <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
@@ -670,12 +703,12 @@
     <div id="fluxoFuga" class="resultado"></div>  
 
     <div class="alerta-seguranca"> 
-        ⚠️ <strong>Dica de segurança:</strong> Apague o histórico do navegador após sair desse site. Baixado como app, ele aparece como <strong>Bloco de Notas</strong>. 
+        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima/privativa quando possível e apague o histórico do navegador após sair deste site (inclusive ao abrir links externos ou WhatsApp). Baixado como app, ele aparece como <strong>Bloco de Notas</strong>. Para sair rápido, use o botão no topo, toque duas vezes no subtítulo/rodapé ou pressione <strong>ESC</strong> duas vezes no teclado.
     </div>
 
-    <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
-        <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 20px; text-align: justify;">
-            <b>⚠️ Ferramenta independente:</b> Este guia foi desenvolvido de forma autônoma para facilitar o acesso à informação. Os serviços aqui listados são de responsabilidade dos órgãos públicos competentes. Em caso de perigo iminente, ligue sempre para o <b>190</b>.
+    <div class="aviso" ondblclick="sairRapido()" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+        <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 14px; text-align: justify;">
+            <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido de forma autônoma para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. Em caso de perigo iminente, ligue sempre para o <b>190</b>.
         </p>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
     </div>
@@ -830,6 +863,82 @@ function finalizarLeitura() {
         top: 0,
         behavior: 'smooth'
     });
+}
+
+function filtrarFaq() {
+    const input = document.getElementById('filtroFaq');
+    const termo = (input.value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim();
+
+    const itens = document.querySelectorAll('#listaFaq > details');
+    const semResultados = document.getElementById('semResultadosFaq');
+    let visiveis = 0;
+
+    itens.forEach(detalhe => {
+        const texto = (detalhe.innerText || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+        if (!termo || texto.includes(termo)) {
+            detalhe.style.display = 'block';
+            if (termo) detalhe.open = true;
+            visiveis++;
+        } else {
+            detalhe.style.display = 'none';
+        }
+    });
+
+    if (semResultados) {
+        semResultados.style.display = (termo && visiveis === 0) ? 'block' : 'none';
+    }
+}
+
+function copiarInformacoesAjuda() {
+    const textoAjuda = [
+        "Canais e links essenciais de apoio (PE):",
+        "- Polícia Militar (emergência): 190",
+        "- Central da Mulher: 180 | WhatsApp 180 (também em Libras): https://api.whatsapp.com/send?phone=556196100180&text=Oi",
+        "- Disque 100 (crianças, adolescentes e idosos): 100",
+        "- Pedir medida protetiva (TJPE): https://medidaprotetiva.svc.tjpe.jus.br/",
+        "- Delegacia Online da Mulher (PE): https://197mulher.pe.gov.br/app/#/",
+        "- Defensoria Pública (PE): 0800 081 0129 | NUDEM WhatsApp: (81) 99488-2217"
+    ].join("\n");
+
+    const btn = document.getElementById('btnCopiarAjuda');
+    const feedbackSucesso = () => {
+        if (!btn) return;
+        const original = btn.innerHTML;
+        btn.innerHTML = "✅ Informações copiadas!";
+        setTimeout(() => { btn.innerHTML = original; }, 2200);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textoAjuda).then(feedbackSucesso).catch(() => {
+            copiarFallback(textoAjuda, feedbackSucesso);
+        });
+    } else {
+        copiarFallback(textoAjuda, feedbackSucesso);
+    }
+}
+
+function copiarFallback(texto, callback) {
+    const area = document.createElement('textarea');
+    area.value = texto;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+        document.execCommand('copy');
+        if (callback) callback();
+    } catch (e) {
+        alert("Não foi possível copiar automaticamente.");
+    }
+    document.body.removeChild(area);
 }
 
 function salvarContato() {

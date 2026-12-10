@@ -687,7 +687,7 @@
         <p style="line-height: 1.6;">
             📱 <b>WhatsApp (Núcleo de Defesa da Mulher - NUDEM):</b> (81) 99488-2217<br>
             📞 <b>Dúvidas:</b> 0800 081 0129<br>
-            📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua Cidade.
+            📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua cidade.
         </p>
 
         <a href="https://www.defensoria.pe.def.br/enderecos/capital/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">
@@ -703,12 +703,12 @@
     <div id="fluxoFuga" class="resultado"></div>  
 
     <div class="alerta-seguranca"> 
-        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima/privativa quando possível e apague o histórico do navegador após sair deste site (inclusive ao abrir links externos ou WhatsApp). Baixado como app, ele aparece como <strong>Bloco de Notas</strong>. Para sair rápido, use o botão no topo, toque duas vezes no subtítulo/rodapé ou pressione <strong>ESC</strong> duas vezes no teclado.
+        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece como <strong>Bloco de Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
     </div>
 
-    <div class="aviso" ondblclick="sairRapido()" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+    <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
         <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 14px; text-align: justify;">
-            <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido de forma autônoma para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. Em caso de perigo iminente, ligue sempre para o <b>190</b>.
+            <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido  para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
         </p>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
     </div>
@@ -757,8 +757,10 @@ function obterContatosSalvos() {
 function iniciarFuga() {
     const box = document.getElementById('fluxoFuga');
     const grid = document.querySelector('.botoes-grid');
+    const btnCopiar = document.getElementById('btnCopiarAjuda');
     
-    grid.style.display = 'none'; 
+    grid.style.display = 'none';
+    if (btnCopiar) btnCopiar.style.display = 'none';
 
     const secoesParaFechar = ['emergencia', 'violencia', 'fuga', 'varas', 'rede', 'defensoria', 'saude'];
     secoesParaFechar.forEach(id => {
@@ -823,6 +825,9 @@ function cancelarFuga() {
     
     const grid = document.querySelector('.botoes-grid');
     if (grid) grid.style.display = 'grid';
+
+    const btnCopiar = document.getElementById('btnCopiarAjuda');
+    if (btnCopiar) btnCopiar.style.display = 'block';
     
     setTimeout(() => {
         window.scrollTo(0, 0);
@@ -1023,6 +1028,11 @@ function sairRapido() {
     } else {
         const listaFalsa = document.getElementById('telaDisfarceOffline');
         if(listaFalsa) {
+            const dataEl = document.getElementById('dataDisfarce');
+            if (dataEl) {
+                const hoje = new Date();
+                dataEl.textContent = "Atualizado em " + hoje.toLocaleDateString('pt-BR');
+            }
             listaFalsa.style.display = 'block';
             document.title = "Lista de Compras";
         }

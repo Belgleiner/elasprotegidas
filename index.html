@@ -7,13 +7,9 @@
 <title>Bloco de Notas</title>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
-
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
 <meta name="apple-mobile-web-app-title" content="Notas">
-
 <link rel="apple-touch-icon" href="icone.png">
-
 
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
@@ -27,7 +23,7 @@
         --bg-box: #fff5f7;
         --text-main: #444;
         --text-label: #7a4a52;
-        --color-danger: #d9534f; /* COR VERMELHA ADICIONADA AQUI */
+        --color-danger: #d9534f;
     }
 
     body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg-body); margin: 0; padding: 0; display: flex; justify-content: center; color: var(--text-main); transition: 0.3s; }
@@ -39,36 +35,46 @@
     
     .botoes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     
-/* Padronização das legendas dentro dos botões */
-.btn-legenda {
-    font-size: 0.72em !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 4px 8px;
-    border-radius: 6px;
-    width: 90%;
-    margin-top: 4px;
-    display: block;
-}
+    .btn-legenda {
+        font-size: 0.72em !important;
+        font-weight: 500 !important;
+        line-height: 1.2 !important;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 8px;
+        border-radius: 6px;
+        width: 90%;
+        margin-top: 4px;
+        display: block;
+    }
 
-/* Ajuste base para botões com duas linhas */
-.btn.full-width {
-    flex-direction: column;
-    padding: 15px 8px !important;
-    height: auto;
-} 
+    .btn.full-width {
+        flex-direction: column;
+        padding: 15px 8px !important;
+        height: auto;
+    } 
 
-   .btn { padding: 14px 8px; border: none; border-radius: 12px; text-decoration: none; color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; transition: 0.3s; font-size: 0.95em; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    /* ... seus outros estilos já existentes ... */
-    -webkit-user-select: none; /* Safari */
-    -ms-user-select: none; /* IE/Edge */
-    user-select: none; /* Padrão */
-}
+    .btn { 
+        padding: 14px 8px; 
+        border: none; 
+        border-radius: 12px; 
+        text-decoration: none; 
+        color: white; 
+        font-weight: bold; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        text-align: center; 
+        cursor: pointer; 
+        transition: 0.3s; 
+        font-size: 0.95em; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
 
-    
     .normal { background: var(--color-secondary); }
- /* ESTILO DO BOTÃO 190 - VERMELHO VIVO */
+    
     .sos { 
         background-color: var(--color-danger) !important; 
         grid-column: span 2; 
@@ -86,69 +92,66 @@
         background-color: var(--color-primary);
         font-weight: 800;
         letter-spacing: 0.5px;
-}
+    }
+    
     .whats { background-color: var(--color-secondary); }
 
-   
-    
     @keyframes pulse {
         0% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.5); }
         70% { box-shadow: 0 0 0 10px rgba(217, 83, 79, 0); }
         100% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0); }
     }
     
-    /* AJUSTE NA LEITURA PRINCIPAL */
     .resultado { 
         margin-top: 15px; 
         background: var(--bg-box); 
-        padding: 20px; /* Aumentado para dar respiro */
+        padding: 20px; 
         border-radius: 12px; 
         text-align: left; 
         border-left: 6px solid var(--color-secondary); 
         display: none; 
-        font-size: 0.95em; /* Fonte padrão confortável */
-        line-height: 1.6; /* Espaçamento entre linhas para não cansar a vista */
+        font-size: 0.95em; 
+        line-height: 1.6; 
     }
-/* Adicione este bloco logo abaixo do .resultado para padronizar os links */
-.resultado a {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.95em; /* IGUAL AOS BOTÕES DO MENU PRINCIPAL */
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 15px;
-    transition: 0.3s;
-}
+
+    .resultado a {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95em;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
     
     .input-contato { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
     .btn-salvar { background: var(--color-primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; font-weight: bold; }
     
-    .link-ligar { display: block; margin-top: 15px; color: #d9534f; font-weight: bold; text-decoration: none; text-align: center; border: 2px solid #d9534f; padding: 10px; border-radius: 8px; font-size: 1.1em; }
+    .link-ligar { display: block; margin-top: 10px; color: #d9534f; font-weight: bold; text-decoration: none; text-align: center; border: 2px solid #d9534f; padding: 10px; border-radius: 8px; font-size: 1.05em; }
 
     .sair { 
-    position: fixed;   /* Isso faz ele ficar parado no topo da tela */
-    top: 10px;         /* Distância do topo */
-    right: 10px;       /* Distância da direita */
-    background: #6c757d; /* COR CINZA (Pode mudar aqui) */
-    color: white; 
-    padding: 8px 12px; 
-    border: none; 
-    border-radius: 8px; 
-    font-size: 0.75em; 
-    font-weight: bold; 
-    z-index: 1000;     /* Faz ele ficar por cima de tudo */
-    cursor: pointer; 
-    opacity: 0.9; 
-}
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: #6c757d;
+        color: white; 
+        padding: 8px 12px; 
+        border: none; 
+        border-radius: 8px; 
+        font-size: 0.75em; 
+        font-weight: bold; 
+        z-index: 1000;
+        cursor: pointer; 
+        opacity: 0.9; 
+    }
     
     .alerta-seguranca { margin-top: 20px; padding: 15px; border-radius: 10px; background: #fff5f5; border: 1px solid #ffcccc; color: #d9534f; font-size: 0.8em; line-height: 1.4; font-weight: 500; }
     
     .aviso { margin-top: 30px; font-size: 0.75em; color: #999; line-height: 1.5; }
     .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.2em; }
     
-/* AJUSTE NOS DETALHES (SANFONAS) */
     details { 
         background: white; 
         padding: 12px; 
@@ -165,113 +168,104 @@
         font-size: 1em;
     }
 
-/* Adicione este bloco no final do seu <style> */
-.btn-whatsapp-discreto {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.95em; /* Mesma fonte dos botões do menu */
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 15px;
-    transition: 0.3s;
-    /* Cores discretas da sua identidade */
-    color: var(--color-primary); 
-    border: 1.5px solid var(--color-primary);
-    background-color: transparent; /* Fundo transparente para não chamar atenção */
-}
+    .btn-whatsapp-discreto {
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95em;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 10px;
+        transition: 0.3s;
+        color: var(--color-primary); 
+        border: 1.5px solid var(--color-primary);
+        background-color: transparent;
+    }
 
-.btn-whatsapp-discreto:hover {
-    background-color: var(--bg-box); /* Leve destaque ao passar o mouse */
-}
+    .btn-whatsapp-discreto:hover {
+        background-color: var(--bg-box);
+    }
 
-.alerta-gps {
-    background: #fff3cd;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #ffeeba;
-    margin-bottom: 15px;
-    color: #856404;
-    font-size: 0.9em;
-    line-height: 1.5;
-    text-align: left;
-}
+    .alerta-gps {
+        background: #fff3cd;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #ffeeba;
+        margin-bottom: 15px;
+        color: #856404;
+        font-size: 0.9em;
+        line-height: 1.5;
+        text-align: left;
+    }
 
-
-
-@media (min-width: 768px) {
-    .container { max-width: 600px; border-radius: 12px; margin-top: 30px; }
-    .botoes-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-    .btn { font-size: 1.1em; padding: 16px; }
-}
+    @media (min-width: 768px) {
+        .container { max-width: 600px; border-radius: 12px; margin-top: 30px; }
+        .botoes-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .btn { font-size: 1.1em; padding: 16px; }
+    }
 </style>
 </head>
 
 <body>
-<button class="sair" onclick="sairRapido()">Sair rápido</button>
+<button class="sair" onclick="sairRapido()" title="Atalho: pressione ESC duas vezes">Sair rápido</button>
 
 <div class="container">
 
     <h1>🌸 Central Mulher Protegida</h1>
     <div class="subtitulo">Rede de apoio à mulher pernambucana em situação de violência doméstica.</div>
-<div class="botoes-grid">
-    <button class="btn sos full-width" onclick="acionarEmergencia()" style="flex-direction: column; padding: 15px !important; gap: 5px;">
-    <span style="font-size: 1.2em; font-weight: bold;">🚨 POLÍCIA (190)</span>
-    <span class="btn-legenda">
-        O 190 não atende em Libras. Use <b>"Meus contatos de emergência"</b> para socorro!
-    </span>
-</button>
+
+    <div class="botoes-grid">
+        <button class="btn sos full-width" onclick="acionarEmergencia()" style="flex-direction: column; padding: 15px !important; gap: 5px;">
+            <span style="font-size: 1.2em; font-weight: bold;">🚨 POLÍCIA (190)</span>
+            <span class="btn-legenda">
+                O 190 não atende em Libras. Use <b>"Meus contatos de emergência"</b> para socorro!
+            </span>
+        </button>
+
         <button class="btn normal full-width" onclick="iniciarFuga()">🆘️ Preciso sair agora
-<span class="btn-legenda">
-        Guia de saída rápida.
-    </span>
-</button>
+            <span class="btn-legenda">Guia de saída rápida.</span>
+        </button>
 
-      <a href="https://medidaprotetiva.svc.tjpe.jus.br/" class="btn normal full-width" target="_blank" style="flex-direction: column; padding: 12px !important; gap: 6px;">
-    <span style="font-size: 1.05em;">⚖️ Pedir medida protetiva</span>
-    <span class="btn-legenda">
-        Peça direto ao Juiz. NÃO precisa de B.O. nem de provas!
-    </span>
-</a>
-<a href="https://197mulher.pe.gov.br/app/#/" class="btn normal full-width" target="_blank" style="flex-direction: column; padding: 15px !important; gap: 5px; background-color: #a65d68; margin-bottom: 5px;">
-    <span style="font-size: 1.1em; font-weight: 800;">🚔 Delegacia Online da Mulher (197)</span>
-    <span class="btn-legenda">
-        Faça denúncias e peça protetivas na polícia.
-    </span>
-</a>
+        <a href="https://medidaprotetiva.svc.tjpe.jus.br/" class="btn normal full-width" target="_blank" style="flex-direction: column; padding: 12px !important; gap: 6px;">
+            <span style="font-size: 1.05em;">⚖️ Pedir medida protetiva</span>
+            <span class="btn-legenda">Peça direto ao Juiz. NÃO precisa de B.O. nem de provas!</span>
+        </a>
 
-    <a href="https://servicos.sds.pe.gov.br/delegacia/" class="btn normal" target="_blank" style="flex-direction: column; gap: 2px; padding: 10px !important;">
-        <span>📝 Delegacia Geral</span>
-        <span class="btn-legenda">Outros registros</span>
-    </a>
-    
- <button class="btn normal" onclick="toggle('saude')" style="flex-direction: column; gap: 2px; padding: 10px !important;">
-    <span>🏥 Sofreu violência sexual?</span>
-    <span class="btn-legenda">Urgência médica</span>
-</button>
+        <a href="https://197mulher.pe.gov.br/app/#/" class="btn normal full-width" target="_blank" style="flex-direction: column; padding: 15px !important; gap: 5px; background-color: #a65d68; margin-bottom: 5px;">
+            <span style="font-size: 1.1em; font-weight: 800;">🚔 Delegacia Online da Mulher (197)</span>
+            <span class="btn-legenda">Faça denúncias e peça protetivas na polícia.</span>
+        </a>
+
+        <a href="https://servicos.sds.pe.gov.br/delegacia/" class="btn normal" target="_blank" style="flex-direction: column; gap: 2px; padding: 10px !important;">
+            <span>📝 Delegacia Geral</span>
+            <span class="btn-legenda">Outros registros</span>
+        </a>
         
-      <a href="tel:180" class="btn normal" style="flex-direction: column; gap: 2px; padding: 10px !important;">
-    <span>📞 Central 180</span>
-    <span class="btn-legenda">Informações</span>
-</a>
-     
-   <a href="https://api.whatsapp.com/send?phone=556196100180&text=Oi" class="btn whats" target="_blank" style="flex-direction: column; gap: 2px; padding: 10px !important;">
-    <span>💬 WhatsApp 180</span>
-   <span class="btn-legenda">Também em Libras 🤟</span>
-</a>
+        <button class="btn normal" onclick="toggle('saude')" style="flex-direction: column; gap: 2px; padding: 10px !important;">
+            <span>🏥 Sofreu violência sexual?</span>
+            <span class="btn-legenda">Urgência médica</span>
+        </button>
+            
+        <a href="tel:180" class="btn normal" style="flex-direction: column; gap: 2px; padding: 10px !important;">
+            <span>📞 Central 180</span>
+            <span class="btn-legenda">Informações</span>
+        </a>
+         
+        <a href="https://api.whatsapp.com/send?phone=556196100180&text=Oi" class="btn whats" target="_blank" style="flex-direction: column; gap: 2px; padding: 10px !important;">
+            <span>💬 WhatsApp 180</span>
+            <span class="btn-legenda">Também em Libras 🤟</span>
+        </a>
 
         <button class="btn normal" onclick="toggle('emergencia')">👥 Meus contatos de emergência</button>
         <button class="btn normal" onclick="toggle('fuga')">🧳 Plano de emergência</button>
-
-       
-        
         <button class="btn normal" onclick="toggle('violencia')">🛑 Entenda a violência</button>
         <button class="btn normal" onclick="toggle('defensoria')">🛡️ Defensoria Pública</button>
-        <button class="btn normal" onclick="toggle('rede')">🤝 Rede de Apoio </button>
+        <button class="btn normal" onclick="toggle('rede')">🤝 Rede de Apoio</button>
         <button class="btn normal" onclick="toggle('varas')">🏛️ Varas de Violência (TJPE)</button>
     </div>
 
+    <!-- SEÇÃO SAÚDE -->
     <div id="saude" class="resultado">
         <strong style="color: var(--color-primary);">🏥 Onde buscar ajuda médica agora?</strong><br><br>
         
@@ -279,69 +273,68 @@
         Procure qualquer <b>UPA 24h</b> ou <b>Hospital Público</b>. O atendimento deve ser prioritário e sigiloso. Eles devem tratar ferimentos e fornecer a pílula do dia seguinte.<br><br>
 
         <strong>2. O que você recebe no atendimento:</strong><br>
-        • <b>Profilaxia (PEP):</b> Remédios contra doenças transmitidas pelo sexo. (ideal até 24h, limite de 72h).<br>
+        • <b>Profilaxia (PEP):</b> Remédios contra doenças transmitidas pelo sexo (ideal até 24h, limite de 72h).<br>
         • <b>Contracepção:</b> Prevenção de gravidez indesejada.<br>
-  • <b>Acolhimento:</b> Acolhimento e apoio psicológico.<br><br>
+        • <b>Acolhimento:</b> Acolhimento e apoio psicológico.<br><br>
         
         <strong>🏥 Hospitais de Referência (SAVVIS)</strong><br>
         Equipes especializadas em vítimas de violência sexual:<br><br>
 
         <details>
-    <summary>📍 <b>Recife (Unidades na Capital)</b></summary>
-    <p style="margin-top: 10px; padding-left: 10px;">
-        • <b>Casa Amarela:</b> <br>Hosp. Agamenon Magalhães (HAM) <br> 📞 (81) 3184-1720<br>
-        • <b>Cidade Universitária:</b> <br>Hosp. das Clínicas (HC-UFPE) <br> 📞 (81) 2126-3633<br>
-        • <b>Coelhos:</b> <br>IMIP (CAM) <br> 📞 (81) 2122-4100<br>
-        • <b>Curado:</b> <br>Hosp. da Mulher (Sony Santos) <br> 📞 (81) 2011-0100<br>
-        • <b>Ibura:</b> <br>Policlínica Arnaldo Marques <br> 📞 (81) 3355-1815<br>
-        • <b>Iputinga:</b> <br>Hosp. Barão de Lucena (HBL) <br> 📞 (81) 3184-6400
-    </p>
-</details>
+            <summary>📍 <b>Recife (Unidades na Capital)</b></summary>
+            <p style="margin-top: 10px; padding-left: 10px;">
+                • <b>Casa Amarela:</b> <br>Hosp. Agamenon Magalhães (HAM) <br> 📞 (81) 3184-1720<br>
+                • <b>Cidade Universitária:</b> <br>Hosp. das Clínicas (HC-UFPE) <br> 📞 (81) 2126-3633<br>
+                • <b>Coelhos:</b> <br>IMIP (CAM) <br> 📞 (81) 2122-4100<br>
+                • <b>Curado:</b> <br>Hosp. da Mulher (Sony Santos) <br> 📞 (81) 2011-0100<br>
+                • <b>Ibura:</b> <br>Policlínica Arnaldo Marques <br> 📞 (81) 3355-1815<br>
+                • <b>Iputinga:</b> <br>Hosp. Barão de Lucena (HBL) <br> 📞 (81) 3184-6400
+            </p>
+        </details>
 
-<hr>
+        <hr>
 
-<details>
-    <summary>📍 <b>Região Metropolitana (RMR)</b></summary>
-    <p style="margin-top: 10px; padding-left: 10px;">
-        • <b>Jaboatão:</b> <br>Hosp. Memorial Jaboatão (Centro) <br> 📞 (81) 3482-9888<br>
-        • <b>Olinda:</b> <br>Hosp. Tricentenário (Bairro Novo) <br> 📞 (81) 3429-4577 / 98160-5928
-    </p>
-</details>
+        <details>
+            <summary>📍 <b>Região Metropolitana (RMR)</b></summary>
+            <p style="margin-top: 10px; padding-left: 10px;">
+                • <b>Jaboatão:</b> <br>Hosp. Memorial Jaboatão (Centro) <br> 📞 (81) 3482-9888<br>
+                • <b>Olinda:</b> <br>Hosp. Tricentenário (Bairro Novo) <br> 📞 (81) 3429-4577 / 98160-5928
+            </p>
+        </details>
 
-<hr>
+        <hr>
 
-<details>
-    <summary>📍 <b>Zona da Mata (Norte e Sul)</b></summary>
-    <p style="margin-top: 10px; padding-left: 10px;">
-        • <b>Limoeiro:</b> <br>Hosp. Regional José Fernandes Salsa <br> 📞 (81) 99661-0320<br>
-        • <b>Palmares:</b> <br>Hosp. Regional Dr. Silvio Magalhães <br> 📞 (87) 3661-8471
-    </p>
-</details>
+        <details>
+            <summary>📍 <b>Zona da Mata (Norte e Sul)</b></summary>
+            <p style="margin-top: 10px; padding-left: 10px;">
+                • <b>Limoeiro:</b> <br>Hosp. Regional José Fernandes Salsa <br> 📞 (81) 99661-0320<br>
+                • <b>Palmares:</b> <br>Hosp. Regional Dr. Silvio Magalhães <br> 📞 (87) 3661-8471
+            </p>
+        </details>
 
-<hr>
+        <hr>
 
-<details>
-    <summary>📍 <b>Agreste</b></summary>
-    <p style="margin-top: 10px; padding-left: 10px;">
-        • <b>Caruaru:</b> <br>Hosp. Jesus Nazareno (FUSAM) <br> 📞 (81) 3719-9333<br>
-        • <b>Garanhuns:</b> <br>Hosp. Regional Dom Moura <br> 📞 (87) 3761-8111
-    </p>
-</details>
+        <details>
+            <summary>📍 <b>Agreste</b></summary>
+            <p style="margin-top: 10px; padding-left: 10px;">
+                • <b>Caruaru:</b> <br>Hosp. Jesus Nazareno (FUSAM) <br> 📞 (81) 3719-9333<br>
+                • <b>Garanhuns:</b> <br>Hosp. Regional Dom Moura <br> 📞 (87) 3761-8111
+            </p>
+        </details>
 
-<hr>
+        <hr>
 
-<details>
-    <summary>📍 <b>Sertão</b></summary>
-    <p style="margin-top: 10px; padding-left: 10px;">
-        • <b>Afogados da Ingazeira:</b> Hosp. Regional Emília Câmara <br> 📞 (87) 3838-8868<br>
-        • <b>Arcoverde:</b> <br>Hosp. Regional Ruy de Barros Correia <br> 📞 (87) 3821-8318<br>
-        • <b>Ouricuri:</b> <br>Hosp. Regional Fernando Bezerra <br> 📞 (87) 3874-4844<br>
-        • <b>Petrolina:</b> <br>Hosp. Dom Malan <br> 📞 (87) 3142-0900<br>
-        • <b>Salgueiro:</b> <br>Hosp. Regional Inácio de Sá <br> 📞 (87) 3871-8302<br>
-        • <b>Serra Talhada:</b> <br>Hosp. Prof. Agamenon Magalhães (HOSPAM) <br> 📞 (87) 3831-9600
-    </p>
-</details>
-
+        <details>
+            <summary>📍 <b>Sertão</b></summary>
+            <p style="margin-top: 10px; padding-left: 10px;">
+                • <b>Afogados da Ingazeira:</b> Hosp. Regional Emília Câmara <br> 📞 (87) 3838-8868<br>
+                • <b>Arcoverde:</b> <br>Hosp. Regional Ruy de Barros Correia <br> 📞 (87) 3821-8318<br>
+                • <b>Ouricuri:</b> <br>Hosp. Regional Fernando Bezerra <br> 📞 (87) 3874-4844<br>
+                • <b>Petrolina:</b> <br>Hosp. Dom Malan <br> 📞 (87) 3142-0900<br>
+                • <b>Salgueiro:</b> <br>Hosp. Regional Inácio de Sá <br> 📞 (87) 3871-8302<br>
+                • <b>Serra Talhada:</b> <br>Hosp. Prof. Agamenon Magalhães (HOSPAM) <br> 📞 (87) 3831-9600
+            </p>
+        </details>
 
         <br>
         <strong>⚠️ Importante (Lei 12.845/2013):</strong><br>
@@ -349,44 +342,45 @@
 
         <a href="https://portal.saude.pe.gov.br/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 10px; border-radius: 8px; display: block; text-align: center;">🔗 Site da Secretaria Estadual de Saúde (SES-PE)</a>
     
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
+    </div>
 
-
-</div>
-
+    <!-- SEÇÃO CONTATOS DE EMERGÊNCIA (ATÉ 3 CONTATOS) -->
     <div id="emergencia" class="resultado">
-    <strong style="color: var(--color-primary);">👥 Contatos de Confiança</strong>
+        <strong style="color: var(--color-primary);">👥 Contatos de Confiança (até 3 pessoas)</strong>
 
-    <div id="formContato">
-        <p style="display: block; margin-bottom: 10px;">Adicione alguém que pode te ajudar e receber uma mensagem de urgência. <b>Lembre de colocar o DDD.</b> <br><br>
-   🤟 <b>Para mulheres surdas:</b> Esta pessoa será quem <b>vai ligar para a polícia (190) por você</b>. <br>
-          <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
-            ⚠️ <b>Atenção:</b> Ao cadastrar, esta pessoa poderá receber uma mensagem via WhatsApp de socorro, caso você acione o "Preciso sair agora".
+        <div id="formContato">
+            <p style="display: block; margin-bottom: 10px;">Adicione pessoas de confiança que podem te ajudar e receber uma mensagem de urgência. <b>Lembre de colocar o DDD.</b> <br><br>
+            🤟 <b>Para mulheres surdas:</b> Esta pessoa será quem <b>vai ligar para a polícia (190) por você</b>. <br>
+            <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+                ⚠️ <b>Atenção:</b> Ao cadastrar, estas pessoas poderão receber uma mensagem de socorro via WhatsApp quando você precisar.
+            </div>
+            </p>
+            <input type="text" id="nomeContato" class="input-contato" placeholder="Nome da pessoa (ex: Mãe, Amiga)">
+            <input type="tel" id="telContato" class="input-contato" placeholder="Telefone com DDD (ex: 81999999999)">
+            <button class="btn-salvar" onclick="salvarContato()">Salvar Contato</button>
         </div>
 
-         
-        </p>
-        <input type="text" id="nomeContato" class="input-contato" placeholder="Nome da pessoa">
-        <input type="tel" id="telContato" class="input-contato" placeholder="Telefone com DDD">
-        <button class="btn-salvar" onclick="salvarContato()">Salvar Contato</button>
+        <div id="listaContatos" style="margin-top: 15px; display: grid; gap: 12px;"></div>
+          
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
     </div>
-    <div id="listaContatos" style="margin-top: 10px;"></div>
-      
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
- </div>
 
+    <!-- SEÇÃO ENTENDA A VIOLÊNCIA -->
     <div id="violencia" class="resultado">
- <div style="background: #fffafa; padding: 15px; border-radius: 8px; border: 1px solid #ffeded; margin-bottom: 20px; line-height: 1.5;">
-        <strong style="color: var(--color-primary);">Você não tem culpa.</strong><br>
-        <span style="color: var(--text-label);">
-            A violência nunca é justificada. Ela começa no controle, no silêncio e no medo. Identificar esses sinais é o seu primeiro passo para a liberdade.
-        </span>
-    </div>
-    <strong style="color: var(--color-primary);">🛑 O Ciclo e os Tipos</strong><br><br>
+        <div style="background: #fffafa; padding: 15px; border-radius: 8px; border: 1px solid #ffeded; margin-bottom: 20px; line-height: 1.5;">
+            <strong style="color: var(--color-primary);">Você não tem culpa.</strong><br>
+            <span style="color: var(--text-label);">
+                A violência nunca é justificada. Ela começa no controle, no silêncio e no medo. Identificar esses sinais é o seu primeiro passo para a liberdade.
+            </span>
+        </div>
+
+        <strong style="color: var(--color-primary);">🛑 O Ciclo e os Tipos</strong><br><br>
+        
         <details>
             <summary>🔍 Tipos (Lei Maria da Penha)</summary>
             <p style="margin-top: 10px;">
@@ -399,6 +393,7 @@
                 • <b>Digital:</b> Expor fotos/vídeos sem autorização.
             </p>
         </details>
+
         <details>
             <summary>🔄 O Ciclo da Violência</summary>
             <p style="margin-top: 10px;">
@@ -407,26 +402,27 @@
                 3. <b>Lua de Mel:</b> Ele pede perdão e promete mudar. <br><b>Cuidado:</b> O ciclo quase sempre se repete.
             </p>
         </details>
+
         <details>
             <summary>⚖️ A Medida Protetiva</summary>
             <p style="margin-top: 10px;">
                 Ordem judicial para sua proteção. Pode afastar o agressor do lar e proibir contato. Se ele descumprir, <b>pode ser preso imediatamente</b>.<br><br>
-        
-        <strong style="color: #d9534f;">⚠️ Informações importantes:</strong><br>
-        • <b>Prazo Urgente:</b> Após o pedido, o juiz tem até <b>48 horas</b> para decidir sobre a sua proteção.<br>
-        • <b>Sem Burocracia:</b> Você <b>NÃO precisa de B.O.</b> anterior e nem de fotos ou testemunhas para pedir.<br>
-        • <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
-          <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.9em; color: #004085; line-height: 1.4;">
-            <strong>📸 Dica sobre Fotos e Provas:</strong><br>
-            Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados ou prints de ameaças</b> fortalecem muito o pedido. 
-            <br>⚠️ <b>Segurança:</b> Envie as fotos para o e-mail de alguém de confiança e apague da galeria para que ele não veja.
-        </div>
-        <br>Como Oficiala de Justiça, garanto: você tem direito a ser informada sobre cada decisão do juiz.
-    </p>
-</details>
-    
+            
+                <strong style="color: #d9534f;">⚠️ Informações importantes:</strong><br>
+                • <b>Prazo Urgente:</b> Após o pedido, o juiz tem até <b>48 horas</b> para decidir sobre a sua proteção.<br>
+                • <b>Sem Burocracia:</b> Você <b>NÃO precisa de B.O.</b> anterior e nem de fotos ou testemunhas para pedir.<br>
+                • <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
+                <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.9em; color: #004085; line-height: 1.4;">
+                    <strong>📸 Dica sobre Fotos e Provas:</strong><br>
+                    Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados ou prints de ameaças</b> fortalecem muito o pedido. 
+                    <br>⚠️ <b>Segurança:</b> Envie as fotos para o e-mail de alguém de confiança e apague da galeria para que ele não veja.
+                </div>
+                <br>Como Oficiala de Justiça, garanto: você tem direito a ser informada sobre cada decisão do juiz.
+            </p>
+        </details>
 
-    <details style="background: white; border: 2px solid var(--color-primary); margin-top: 25px; border-radius: 10px; padding: 12px;">
+        <!-- FAQ -->
+        <details style="background: white; border: 2px solid var(--color-primary); margin-top: 25px; border-radius: 10px; padding: 12px;">
             <summary style="font-size: 1.05em; color: var(--color-primary); font-weight: bold; text-align: center; cursor: pointer;">❓ Clique aqui para abrir as Dúvidas Rápidas (FAQ)</summary>
             
             <div style="display: grid; gap: 8px; margin-top: 15px;">
@@ -438,24 +434,22 @@
                 <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">🏠 E se ele tiver que sair de casa?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;">O Oficial de Justiça entra em contato com você para saber se ele ainda está lá e vai ao local. Ele é <b>obrigado a sair da casa imediatamente</b>.<br><br>
-        <b>Fique tranquila:</b> O Oficial geralmente liga para você antes para <b>planejar a chegada com segurança</b>. Fique <b>atenta a seu celular</b> e aproveite para dizer se o agressor está <b>armado ou se há riscos</b> escondidos. Nós estamos lá para garantir que a ordem do juiz seja cumprida
-    </p>
-</details>
+                    <b>Fique tranquila:</b> O Oficial geralmente liga para você antes para <b>planejar a chegada com segurança</b>. Fique <b>atenta ao seu celular</b> e aproveite para dizer se o agressor está <b>armado ou se há riscos</b> escondidos. Nós estamos lá para garantir que a ordem do juiz seja cumprida.</p>
+                </details>
 
                 <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">🔒 Posso trocar as fechaduras da casa?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> Se o juiz determinou o <b>afastamento</b> dele, você <b>pode e deve trocar as fechaduras</b> para sua segurança.</p>
                 </details>
 
-<details style="background: #fdf7fa;">
-    <summary style="font-size: 0.85em;">🗝️ A casa passa a ser minha se ele for afastado?</summary>
-    <p style="margin-top: 10px; font-size: 0.85em; line-height: 1.5;">
-        <b>Não automaticamente.</b> O afastamento dele é para sua <b>segurança imediata</b>. <br><br>
-        A decisão sobre quem fica com o imóvel e os bens do casal definitivamente só acontece depois, no processo de <b>Divórcio</b>. <br><br>
-        A Medida Protetiva garante que <b>você e seus filhos fiquem no imóvel agora</b>, não importa quem paga o aluguel ou se a casa está no nome dele.
-    </p>
-</details>
-
+                <details style="background: #fdf7fa;">
+                    <summary style="font-size: 0.85em;">🗝️ A casa passa a ser minha se ele for afastado?</summary>
+                    <p style="margin-top: 10px; font-size: 0.85em; line-height: 1.5;">
+                        <b>Não automaticamente.</b> O afastamento dele é para sua <b>segurança imediata</b>. <br><br>
+                        A decisão sobre quem fica com o imóvel e os bens do casal definitivamente só acontece depois, no processo de <b>Divórcio</b>. <br><br>
+                        A Medida Protetiva garante que <b>você e seus filhos fiquem no imóvel agora</b>, não importa quem paga o aluguel ou se a casa está no nome dele.
+                    </p>
+                </details>
 
                 <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">🚫 E se ele se recusar a sair?</summary>
@@ -475,36 +469,51 @@
                 <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">🎒 Posso pegar minhas coisas ou voltar para casa?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim</b>. Se você quiser sair de casa, pode pedir acompanhamento policial para retirar seus pertences pessoais e de trabalho. Se quiser morar na casa de novo, o Juiz dará uma <b>ordem de recondução</b>. <br><br>
-                 <b>Atenção:</b> Você não deve voltar sozinha! Mesmo que ele não estejna no local.<b>Ligue para o 190 ou vá a Delegacia</b> e solicite acompanhamento para entrar na casa com segurança. Se não conseguir ajuda, fale com um <b>Defensor Público ou no Forum</b>.
-                    </p> </details>
+                    <b>Atenção:</b> Você não deve voltar sozinha! Mesmo que ele não esteja no local. <b>Ligue para o 190 ou vá à Delegacia</b> e solicite acompanhamento para entrar na casa com segurança. Se não conseguir ajuda, fale com um <b>Defensor Público ou no Fórum</b>.</p>
+                </details>
 
-        <details style="background: #fdf7fa;">
+                <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">💰 Eu e meus filhos temos direito a pensão?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim.</b> No próprio pedido de Medida Protetiva, o juiz pode fixar <b>"alimentos provisionais"</b>, que é uma pensão paga imediatamente para garantir o sustento de vocês após a separação.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🧒 Como ficam as visitas aos filhos?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">A prioridade é a <b>segurança</b>. Se as <b>visitas forem permitidas</b>, o pai não pode chegar perto de você: ele deve enviar uma <b>pessoa de confiança para buscar e entregar as crianças</b>.Se <b>houver risco</b> para as crianças, o juiz pode <b>suspender</b> as visitas ou determinar que ocorram em local público com fiscalização de outra pessoa de confiança.</p>
+                    <summary style="font-size: 0.85em;">🏘️ Não tenho para onde ir nem dinheiro para alugar um lugar. Tenho ajuda?</summary>
+                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> A <b>Lei 14.674/2023</b> garante o direito ao <b>Auxílio-Aluguel</b> pago pelo poder público (por até 6 meses) para mulheres em situação de violência doméstica que precisam sair de casa e não têm condições financeiras. Você pode pedir isso junto com a Medida Protetiva ou na Defensoria Pública.</p>
                 </details>
 
+                <!-- NOVO CARD: LEI HENRY BOREL -->
+                <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
+                    <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🧸 E se meus filhos sofrerem ameaças ou agressões? (Lei Henry Borel)</summary>
+                    <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
+                        A <b>Lei Henry Borel (Lei 14.344/2022)</b> garante medidas protetivas específicas e urgentes para crianças e adolescentes vítimas de violência doméstica e familiar:<br><br>
+                        <b>• Proteção direta aos filhos:</b> O juiz pode proibir o agressor de se aproximar da criança, da escola e de locais que ela frequenta, além de suspender visitas ou o poder familiar.<br>
+                        <b>• Afastamento imediato:</b> Assim como na Lei Maria da Penha, o agressor pode ser afastado do lar para proteger os filhos.<br>
+                        <b>• Denúncia anônima (Disque 100):</b> Qualquer pessoa pode denunciar violência contra crianças pelo <b>Disque 100</b> ou procurar o <b>Conselho Tutelar</b>.<br><br>
+                        <b>Dica da Oficiala:</b> Se o agressor ameaça, agride ou manipula as crianças para te atingir, informe isso expressamente ao pedir sua Medida Protetiva para que o juiz proteja vocês juntos.
+                    </div>
+                </details>
 
-    <details style="background: #fdf7fa;">
+                <details style="background: #fdf7fa;">
+                    <summary style="font-size: 0.85em;">🧒 Como ficam as visitas aos filhos?</summary>
+                    <p style="margin-top: 10px; font-size: 0.85em;">A prioridade é a <b>segurança</b>. Se as <b>visitas forem permitidas</b>, o pai não pode chegar perto de você: ele deve enviar uma <b>pessoa de confiança para buscar e entregar as crianças</b>. Se <b>houver risco</b> para as crianças (Lei Henry Borel), o juiz pode <b>suspender</b> as visitas ou determinar que ocorram em local público com fiscalização.</p>
+                </details>
+
+                <details style="background: #fdf7fa;">
                     <summary style="font-size: 0.85em;">💼 Posso perder o emprego se me afastar?</summary>
                     <p style="margin-top: 10px; font-size: 0.85em;"><b>Não!</b> A Lei Maria da Penha garante a <b>manutenção do seu emprego por até 6 meses</b> se o afastamento for necessário para sua segurança.</p>
-    </details>
+                </details>
 
-<details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
-    <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🐾 E os animais de estimação?</summary>
-    <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
-               A Lei Maria da Penha também protege seus animais! Se ele ameaça o pet para te atingir, isso é crime (Lei 15.392/2026). A Justiça permite:<br>
-        <b>• Distância do pet:</b> A medida protetiva agora impede que o agressor chegue perto de você e também do seu animal de estimação.<br>
-<b>• Guarda por segurança:</b> Em casos de violência, quem fica com o bicho não é decidido pelo valor do animal, mas sim para garantir a segurança da vítima e evitar chantagens.<br>
-<b>• Maus-tratos são provas:</b> Agressões, ameaças ou o sumiço do pet servem como provas na justiça para mostrar que o agressor é perigoso e reforçar a sua proteção.<br><br>
-        <b>Dica da Oficiala:</b> Ao pedir a Medida Protetiva, <b>peça expressamente para levar o animal com você ou para que o Oficial acompanhe a retirada dele</b>. 
-    </div>
-</details>
-
+                <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
+                    <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🐾 E os animais de estimação?</summary>
+                    <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
+                        A Lei Maria da Penha também protege seus animais! Se ele ameaça o pet para te atingir, isso é crime (Lei 15.392/2026). A Justiça permite:<br>
+                        <b>• Distância do pet:</b> A medida protetiva agora impede que o agressor chegue perto de você e também do seu animal de estimação.<br>
+                        <b>• Guarda por segurança:</b> Em casos de violência, quem fica com o bicho não é decidido pelo valor do animal, mas sim para garantir a segurança da vítima e evitar chantagens.<br>
+                        <b>• Maus-tratos são provas:</b> Agressões, ameaças ou o sumiço do pet servem como provas na justiça para mostrar que o agressor é perigoso e reforçar a sua proteção.<br><br>
+                        <b>Dica da Oficiala:</b> Ao pedir a Medida Protetiva, <b>peça expressamente para levar o animal com você ou para que o Oficial acompanhe a retirada dele</b>. 
+                    </div>
+                </details>
               
                 <details style="background: #eef7ff; border: 1px solid #cce5ff;">
                     <summary style="font-size: 0.85em; color: #004085; font-weight: bold;">🩹 Tenho direito a tratar as marcas físicas?</summary>
@@ -520,50 +529,51 @@
             </div>
         </details>
     
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>                   
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>                   
+    </div>
 
-</div>
-
-<div id="fuga" class="resultado">
+    <!-- SEÇÃO PLANO DE EMERGÊNCIA -->
+    <div id="fuga" class="resultado">
         <strong style="color: var(--color-primary); font-size: 1em; display: block; margin-bottom: 15px;">🧳 Plano de Emergência</strong>
         
         <p style="margin-bottom: 12px;">Se precisar sair rapidamente, tente deixar preparado:</p>
-<div style="line-height: 1.6; color: var(--text-main);">
-    <strong style="color: var(--text-label);">❤️ Para você e seus filhos:</strong><br>
-    ✔ <b>Documentos:</b> RG, CPF, Certidões de Nascimento e Casamento.<br>
-    ✔ <b>Saúde/Escola:</b> Cartão de vacina e comprovante de matrícula dos filhos.<br>
-    ✔ <b>Financeiro:</b> Cartões bancários, dinheiro vivo e extratos.<br>
-    ✔ <b>Logística:</b> Chaves (casa/carro), celular e carregador.<br>
-    ✔ <b>Saúde:</b> Remédios de uso contínuo e receitas médicas.<br>
-    ✔ <b>Conforto:</b> Uma troca de roupa e o brinquedo favorito da criança (naninha).
-</div>
+        <div style="line-height: 1.6; color: var(--text-main);">
+            <strong style="color: var(--text-label);">❤️ Para você e seus filhos:</strong><br>
+            ✔ <b>Documentos:</b> RG, CPF, Certidões de Nascimento e Casamento.<br>
+            ✔ <b>Saúde/Escola:</b> Cartão de vacina e comprovante de matrícula dos filhos.<br>
+            ✔ <b>Financeiro:</b> Cartões bancários, dinheiro vivo e extratos.<br>
+            ✔ <b>Logística:</b> Chaves (casa/carro), celular e carregador.<br>
+            ✔ <b>Saúde:</b> Remédios de uso contínuo e receitas médicas.<br>
+            ✔ <b>Conforto:</b> Uma troca de roupa e o brinquedo favorito da criança (naninha).
+        </div>
 
         <div style="margin-top: 20px; padding: 12px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffcccc; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
             ⚠️ <b>Fique alerta:</b> É comum que o agressor use os <b>filhos ou animais</b> para fazer ameaças e tentar forçar você a voltar. Não ceda a essa pressão e procure ajuda das autoridades imediatamente.
         </div>
 
-   <div style="margin-top: 20px; padding-top: 5px;">
-    <strong style="color: var(--text-label);">🐾 Se você tiver animais:</strong><br>
-    <div style="line-height: 1.6; color: var(--text-main); margin-top: 8px;">
-        ✔ <b>Kit Básico:</b> Ração para 2 dias, água e coleira/caixa de transporte.<br>
-        ✔ <b>Provas:</b> Documentos do animal (se tiver) ou <b>fotos suas com o pet</b> no celular.<br>
-        ✔ <b>Segurança:</b> Combine com alguém de confiança para acolher o animal antes de você sair.<br>
-        ✔ <b>Jurídico:</b> No pedido da Medida Protetiva, peça para levar o animal com você!
-    </div>
-  
+        <div style="margin-top: 20px; padding-top: 5px;">
+            <strong style="color: var(--text-label);">🐾 Se você tiver animais:</strong><br>
+            <div style="line-height: 1.6; color: var(--text-main); margin-top: 8px;">
+                ✔ <b>Kit Básico:</b> Ração para 2 dias, água e coleira/caixa de transporte.<br>
+                ✔ <b>Provas:</b> Documentos do animal (se tiver) ou <b>fotos suas com o pet</b> no celular.<br>
+                ✔ <b>Segurança:</b> Combine com alguém de confiança para acolher o animal antes de você sair.<br>
+                ✔ <b>Jurídico:</b> No pedido da Medida Protetiva, peça para levar o animal com você!
+            </div>
+      
             <p style="color:#d9534f; font-size:0.9em; margin-top: 12px; line-height: 1.4;">
                 ⚠️ Se não for possível levar, tente deixar o animal com alguém de confiança antes.
             </p>
         </div>
    
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
     </div>
     
-<div id="varas" class="resultado">
+    <!-- SEÇÃO VARAS DE VIOLÊNCIA -->
+    <div id="varas" class="resultado">
         <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
             Procure o <b>Fórum</b> mais próximo ou uma <b>Delegacia</b>.
@@ -572,81 +582,95 @@
         <p style="display: block; margin-bottom: 10px;">Unidades da Justiça que decidem sobre Medidas Protetivas e processos criminais. Se precisar de informações sobre seu processo, consulte os contatos oficiais.</p>
         <a href="https://portal.tjpe.jus.br/web/coordenadoria-da-mulher/varas" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">🔗 Ver telefones e endereços das Varas</a>
    
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
     </div>
 
-     <div id="rede" class="resultado">
+    <!-- SEÇÃO REDE DE APOIO -->
+    <div id="rede" class="resultado">
         <div style="background: #fff5f5; padding: 15px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 18px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
             Procure o <b>Fórum</b> mais próximo ou uma <b>Delegacia</b>.
         </div>
         <strong style="color: var(--color-primary);display: block; margin-bottom: 15px;">🤝 Rede de Apoio</strong>
-        <p style="display: block; margin-bottom: 10px;">Apoio jurídico, social e segurança em um só lugar. </p>  
-    <details>
-        <summary>📞 Ouvidorias e Denúncias</summary>
-        <p style= "margin-top: 10px; line-height: 1.6;">
-            • <b>Ouvidoria da Mulher do TJPE (Justiça):</b> 0800 281 2021 ou 159 (Denúnicas de violência e dúvidas sobre seu processo).<br>
-            • <b>Ouvidoria da Mulher do Estado (Sec. Mulher):</b> 0800 281 0107 (Denúncias e orientações sobre Rede de Apoio).<br>
-            • <b>Patrulha Maria da Penha:</b> Ligue 190 (Fiscalização da sua medida protetiva).
-        </p>
-    </details>
+        <p style="display: block; margin-bottom: 10px;">Apoio jurídico, social e segurança em um só lugar.</p>  
+        
+        <details>
+            <summary>📞 Ouvidorias e Denúncias</summary>
+            <p style="margin-top: 10px; line-height: 1.6;">
+                • <b>Ouvidoria da Mulher do TJPE (Justiça):</b> 0800 281 2021 ou 159 (Denúncias de violência e dúvidas sobre seu processo).<br>
+                • <b>Ouvidoria da Mulher do Estado (Sec. Mulher):</b> 0800 281 0107 (Denúncias e orientações sobre Rede de Apoio).<br>
+                • <b>Disque 100 (Direitos Humanos):</b> Ligue 100 (Denúncias 24h de violência contra crianças, adolescentes e idosos - Lei Henry Borel).<br>
+                • <b>Patrulha Maria da Penha:</b> Ligue 190 (Fiscalização da sua medida protetiva).
+            </p>
+        </details>
 
-    <details style="margin-top: 5px;">
-        <summary>🏨 Apoio Local e Abrigamento</summary>
-        <p style="margin-top: 10px; line-height: 1.6;">
-            • <b>Centros de Referência:</b> Apoio psicológico e social em cada cidade.<br>
-            • <b>Abrigamento:</b> Se você não tiver para onde ir e estiver em risco, a rede estadual garante sua acolhida sigilosa.<br>
-            • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura.
-        </p>
-    </details>
+        <details style="margin-top: 5px;">
+            <summary>🏨 Apoio Local, Crianças e Abrigamento</summary>
+            <p style="margin-top: 10px; line-height: 1.6;">
+                • <b>Centros de Referência da Mulher:</b> Apoio psicológico e social em cada cidade.<br>
+                • <b>Conselho Tutelar:</b> Proteção imediata para crianças e adolescentes em situação de risco.<br>
+                • <b>Abrigamento:</b> Se você não tiver para onde ir e estiver em risco, a rede estadual garante sua acolhida sigilosa.<br>
+                • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura.
+            </p>
+        </details>
 
-    <details style="margin-top: 5px;">
-        <summary>🏛️ Delegacias e Varas (PE)</summary>
-        <p style="margin-top: 10px; line-height: 1.6;">
-            • <b>Delegacias da Mulher:</b> Atendimento 24h especializado.<br>
-            • <b>Varas de Violência:</b> Onde o juiz decide sua proteção. Consulte os endereços de todo o estado no link abaixo.
-        </p>
-    </details>
+        <details style="margin-top: 5px;">
+            <summary>🏛️ Delegacias e Varas (PE)</summary>
+            <p style="margin-top: 10px; line-height: 1.6;">
+                • <b>Delegacias da Mulher:</b> Atendimento 24h especializado.<br>
+                • <b>Varas de Violência:</b> Onde o juiz decide sua proteção. Consulte os endereços de todo o estado no link abaixo.
+            </p>
+        </details>
 
-           <details style="margin-top: 5px;">
-        <summary>🛰 Monitoramento (GPS)</summary>
-        <p style="margin-top: 10px; line-height: 1.6;">
-            • <b>CEMER/CEMEP:</b> CEMER/CEMEP: (81) 31842159 - 0800 643 5510 (atendimento ao monitorado).<br>
-            • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura, caso não consiga contato com o CEMER.
-        </p>
-    </details>
-    <a href="https://portal.tjpe.jus.br/web/coordenadoria-da-mulher/servicos/rede-de-protecao" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">
-        🔗 Ver telefones e endereços de toda a Rede de Apoio (PE)</a>
+        <details style="margin-top: 5px;">
+            <summary>🛰 Monitoramento (GPS)</summary>
+            <p style="margin-top: 10px; line-height: 1.6;">
+                • <b>CEMER/CEMEP:</b> (81) 3184-2159 ou 0800 643 5510 (atendimento ao monitorado).<br>
+                • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura, caso não consiga contato com o CEMER.
+            </p>
+        </details>
+
+        <a href="https://portal.tjpe.jus.br/web/coordenadoria-da-mulher/servicos/rede-de-protecao" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">
+            🔗 Ver telefones e endereços de toda a Rede de Apoio (PE)
+        </a>
    
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
-
-   </div>
-        <div id="defensoria" class="resultado">
-        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
-            ⚠️ <b>Se você estiver sem internet:</b><br>
-            Tente contato com o número <b>0800 081 0129 ou com o WhatsApp</b>. Tente ligar se precisar de orientação jurídica urgente.
-</div>
-        <strong style="color: var(--color-primary);display: block; margin-bottom: 15px;">🛡️ Defensoria Pública (PE)</strong>
-        <p style="display: block; margin-bottom: 10px;">Advogados gratuitos para pedidos de medida protetiva, divórcio, guarda e pensão. É seu direito ter sua autonomia. Você não precisa de provas, na medida protetiva a palavra da mulher é suficiente!<br><br>
-    ℹ️ <strong>Você sabia?</strong> O pedido de Medida Protetiva pode ser feito <strong>diretamente</strong> na Defensoria ou no Fórum, mesmo que você ainda não tenha ido à Polícia.</p>
-
-    <p style="line-height: 1.6;">
-        📱 <b>WhatsApp (Núcleo de Defesa da Mulher - NUDEM):</b> (81) 99488-2217<br>
-        📞 <b>Dúvidas:</b> 0800 081 0129<br>
-        📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua Cidade.
-    </p>
-
-        <a href="https://www.defensoria.pe.def.br/enderecos/capital/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">🔗 Ver contatos, endereços e plantão</a>
-   
-<button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
-    ​🌸 Entendi, voltar ao início
-</button>
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
     </div>
 
+    <!-- SEÇÃO DEFENSORIA PÚBLICA -->
+    <div id="defensoria" class="resultado">
+        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+            ⚠️ <b>Se você estiver sem internet:</b><br>
+            Ligue gratuitamente para <b>0800 081 0129</b> se precisar de orientação jurídica urgente.
+        </div>
+        <strong style="color: var(--color-primary);display: block; margin-bottom: 15px;">🛡️ Defensoria Pública (PE)</strong>
+        <p style="display: block; margin-bottom: 10px;">Advogados gratuitos para pedidos de medida protetiva, divórcio, guarda e pensão. É seu direito ter sua autonomia. Você não precisa de provas, na medida protetiva a palavra da mulher é suficiente!<br><br>
+        ℹ️ <strong>Você sabia?</strong> O pedido de Medida Protetiva pode ser feito <strong>diretamente</strong> na Defensoria ou no Fórum, mesmo que você ainda não tenha ido à Polícia.</p>
+
+        <p style="line-height: 1.6;">
+            📱 <b>WhatsApp (Núcleo de Defesa da Mulher - NUDEM):</b> (81) 99488-2217<br>
+            📞 <b>Dúvidas:</b> 0800 081 0129<br>
+            📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua Cidade.
+        </p>
+
+        <a href="https://api.whatsapp.com/send?phone=5581994882217&text=Ol%C3%A1%2C%20preciso%20de%20orienta%C3%A7%C3%A3o%20jur%C3%ADdica%20do%20NUDEM." target="_blank" class="btn-whatsapp-discreto">
+            💬 Falar com o NUDEM no WhatsApp
+        </a>
+
+        <a href="https://www.defensoria.pe.def.br/enderecos/capital/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">
+            🔗 Ver contatos, endereços e plantão
+        </a>
+   
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+            🌸 Entendi, voltar ao início
+        </button>
+    </div>
+
+    <!-- SEÇÃO FLUXO DE FUGA -->
     <div id="fluxoFuga" class="resultado"></div>  
 
     <div class="alerta-seguranca"> 
@@ -654,34 +678,54 @@
     </div>
 
     <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
-    <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 20px; text-align: justify;">
-        <b>⚠️ Ferramenta independente:</b> Este guia foi desenvolvido de forma autônoma para facilitar o acesso à informação. Os serviços aqui listados são de responsabilidade dos órgãos públicos competentes. Em caso de perigo iminente, ligue sempre para o <b>190</b>.
-    </p>
-       🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
+        <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 20px; text-align: justify;">
+            <b>⚠️ Ferramenta independente:</b> Este guia foi desenvolvido de forma autônoma para facilitar o acesso à informação. Os serviços aqui listados são de responsabilidade dos órgãos públicos competentes. Em caso de perigo iminente, ligue sempre para o <b>190</b>.
+        </p>
+        🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
     </div>
 </div>
-       <div id="telaDisfarceOffline" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:9999; padding:25px; font-family: sans-serif;">
-        <h2 style="color: #444; font-size: 1.2em; border-bottom: 2px solid #eee; padding-bottom: 10px;">🛒 Minha Lista de Feira</h2>
-        <ul style="list-style: none; padding: 0; color: #666; line-height: 2.8; font-size: 1.1em;">
-            <li><input type="checkbox"> Arroz e Feijão (1kg)</li>
-            <li><input type="checkbox"> Café em pó</li>
-            <li><input type="checkbox" checked> Leite</li>
-            <li><input type="checkbox"> Pão</li>
-            <li><input type="checkbox"> Detergente e Sabão</li>
-            <li><input type="checkbox"> Papel higiênico</li>
-        </ul>
-        <p id="dataDisfarce" style="color: #bbb; font-size: 0.75em; margin-top: 30px;"></p>
-    </div> <script>
-const passosFuga = [ "Respire fundo. Você não está sozinha e este é o primeiro passo para sua segurança.", 
+
+<!-- TELA DE DISFARCE OFFLINE -->
+<div id="telaDisfarceOffline" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:9999; padding:25px; font-family: sans-serif; box-sizing: border-box;">
+    <h2 style="color: #444; font-size: 1.2em; border-bottom: 2px solid #eee; padding-bottom: 10px;">🛒 Minha Lista de Feira</h2>
+    <ul style="list-style: none; padding: 0; color: #666; line-height: 2.8; font-size: 1.1em;">
+        <li><input type="checkbox"> Arroz e Feijão (1kg)</li>
+        <li><input type="checkbox"> Café em pó</li>
+        <li><input type="checkbox" checked> Leite</li>
+        <li><input type="checkbox"> Pão</li>
+        <li><input type="checkbox"> Detergente e Sabão</li>
+        <li><input type="checkbox"> Papel higiênico</li>
+    </ul>
+    <p id="dataDisfarce" style="color: #bbb; font-size: 0.75em; margin-top: 30px;"></p>
+</div> 
+
+<script>
+const passosFuga = [ 
+    "Respire fundo. Você não está sozinha e este é o primeiro passo para sua segurança.", 
     "Pegue celular, documentos e chaves.", 
     "Se possível, leve cartões e algum dinheiro vivo.", 
     "Não esqueça remédios de uso contínuo e uma troca de roupa.", 
     "Se tiver filhos ou animais, leve-os ou deixe-os em um local seguro antes.", 
     "Saia agora e procure um lugar público ou a casa de alguém de confiança.", 
-    "Se o agressor estiver por perto, ligue 190 imediatamente." ]
-let passoAtual = 0;
+    "Se o agressor estiver por perto, ligue 190 imediatamente." 
+];
 
-// SUBSTITUA ESTA FUNÇÃO:
+function obterContatosSalvos() {
+    // Migração automática caso exista o formato antigo de 1 único contato
+    const antigo = localStorage.getItem('contato_emergencia');
+    let lista = JSON.parse(localStorage.getItem('contatos_emergencia')) || [];
+    
+    if (antigo) {
+        const objAntigo = JSON.parse(antigo);
+        if (objAntigo && objAntigo.tel) {
+            lista.push(objAntigo);
+            localStorage.setItem('contatos_emergencia', JSON.stringify(lista));
+        }
+        localStorage.removeItem('contato_emergencia');
+    }
+    return lista;
+}
+
 function iniciarFuga() {
     const box = document.getElementById('fluxoFuga');
     const grid = document.querySelector('.botoes-grid');
@@ -697,66 +741,61 @@ function iniciarFuga() {
     box.style.display = 'block';
     const listaDireta = passosFuga.map((passo, index) => `<b>${index + 1}.</b> ${passo}`).join('<br><br>');
     
-    // --- LÓGICA ACRESCENTADA AQUI ---
-    const dados = JSON.parse(localStorage.getItem('contato_emergencia'));
-    let botaoWhatsApp = ''; 
+    const contatos = obterContatosSalvos();
+    let botoesWhatsApp = ''; 
     
-        if (dados && dados.tel) {
-        const numeroZap = dados.tel.startsWith('55') ? dados.tel : '55' + dados.tel;
-        // MENSAGEM DE FUGA (SAÍDA DE EMERGÊNCIA)
+    if (contatos.length > 0) {
         const msg = encodeURIComponent(`🚨 EMERGÊNCIA! ESTOU SAINDO DE CASA EM FUGA. Por favor, ligue para o 190 e peça ajuda urgente para mim. Não responda esta mensagem agora!`);
-        const linkZap = `https://api.whatsapp.com/send?phone=${numeroZap}&text=${msg}`;
         
-        botaoWhatsApp = `
-        <button onclick="window.open('${linkZap}', '_blank')" style="width:100%; padding:18px; border-radius:12px; border:none; background: var(--color-secondary); color:white; font-weight:bold; font-size:1.1em; cursor:pointer; margin-bottom:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-            💬 AVISAR ${dados.nome.toUpperCase()} (ESTOU EM FUGA)
-        </button>`;
+        botoesWhatsApp = contatos.map(c => {
+            const numeroZap = c.tel.startsWith('55') ? c.tel : '55' + c.tel;
+            const linkZap = `https://api.whatsapp.com/send?phone=${numeroZap}&text=${msg}`;
+            return `
+            <button onclick="window.open('${linkZap}', '_blank')" style="width:100%; padding:16px; border-radius:12px; border:none; background: var(--color-secondary); color:white; font-weight:bold; font-size:1em; cursor:pointer; margin-top:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                💬 AVISAR ${c.nome.toUpperCase()} (ESTOU EM FUGA)
+            </button>`;
+        }).join('');
     }
 
     box.innerHTML = `
         <strong style="color: #d9534f; font-size: 1.25em; display: block; text-align: center; margin-bottom: 15px;">🆘️ GUIA DE SAÍDA SEGURA</strong>
 
-          <div class="alerta-gps">
+        <div class="alerta-gps">
             <strong style="display:block; text-align:center; margin-bottom:8px;">📵 DESLIGUE O SEU GPS AGORA</strong>
             <b>No Android:</b> Deslize a tela de cima para baixo e desligue o ícone "Localização".<br>
             <b>No iPhone:</b> Ajustes > Privacidade > Serviços de Localização > Desativar.<br>
-            <small><i>Isso impede que o agressor rastreie seus passos por outros aplicativos.</i></small>
+            <small><i>Dica: Se precisar, envie sua localização no WhatsApp para seu contato de confiança antes de desligar o GPS.</i></small>
         </div>
   
-        <div style="background: #fff; padding: 15px; border-radius: 8px; border: 2px solid #d9534f; font-size: 1.1em; margin-top: 15px;">
+        <div style="background: #fff; padding: 15px; border-radius: 8px; border: 2px solid #d9534f; font-size: 1.05em; margin-top: 15px;">
             ${listaDireta}
         </div>
-    ${botaoWhatsApp}
-        <br>
-        <button onclick="acionarEmergencia()" style="width:100%; padding:18px; border-radius:12px; border:none; background:#d9534f; color:white; font-weight:bold; font-size:1.1em; cursor:pointer; margin-bottom:10px;">
+        
+        ${botoesWhatsApp}
+        
+        <button onclick="acionarEmergencia()" style="width:100%; padding:18px; border-radius:12px; border:none; background:#d9534f; color:white; font-weight:bold; font-size:1.1em; cursor:pointer; margin-top:12px; margin-bottom:10px;">
             🚨 LIGAR PARA POLÍCIA (190)
         </button>
-           <button onclick="cancelarFuga()" style="width:100%; padding:16px; border-radius:12px; border: 1.5px solid #6c757d; background: white; color: #6c757d; font-weight: bold; cursor: pointer; font-size: 1em; margin-top: 10px;">
-    🌸 Entendi, voltar ao início
-</button>
-
-        </div>
+        
+        <button onclick="cancelarFuga()" style="width:100%; padding:16px; border-radius:12px; border: 1.5px solid #6c757d; background: white; color: #6c757d; font-weight: bold; cursor: pointer; font-size: 1em; margin-top: 5px;">
+            🌸 Entendi, voltar ao início
+        </button>
     `;
    
     window.scrollTo(0,0);
 }
 
-
-// SUBSTITUA ESTA FUNÇÃO (REMOVIDO O SETTIMEOUT):
 function acionarEmergencia() {
     window.location.href = "tel:190";
-    }
+}
+
 function cancelarFuga() {
-    // 1. Esconde a tela de fuga
     const box = document.getElementById('fluxoFuga');
     if (box) box.style.display = 'none';
     
-    // 2. Mostra o menu de volta (tem que ser 'grid' para não quebrar o visual)
     const grid = document.querySelector('.botoes-grid');
     if (grid) grid.style.display = 'grid';
     
-    // 3. Força a tela a ir para o topo IMEDIATAMENTE e sem animação suave 
-    // (a animação suave às vezes falha quando o tamanho da página muda muito rápido)
     setTimeout(() => {
         window.scrollTo(0, 0);
     }, 50);
@@ -771,11 +810,10 @@ function toggle(id){
                 const estaFechado = (el.style.display === 'none' || el.style.display === '');
                 el.style.display = estaFechado ? 'block' : 'none';
                 
-                // Se acabou de abrir, rola a tela até o início da resposta
                 if (estaFechado) {
                     setTimeout(() => {
                         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }, 100); // Pequeno atraso para o navegador processar a exibição
+                    }, 100);
                 }
             } else {
                 el.style.display = 'none';
@@ -787,15 +825,12 @@ function toggle(id){
 }
 
 function finalizarLeitura() {
-    // Lista de todos os IDs de seções que podem estar abertas
     const secoes = ['emergencia', 'violencia', 'fuga', 'varas', 'rede', 'defensoria', 'fluxoFuga', 'saude'];
-    
     secoes.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
 
-    // Sobe a tela para o topo com suavidade para ela se localizar
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
@@ -803,88 +838,113 @@ function finalizarLeitura() {
 }
 
 function salvarContato() {
-    const nome = document.getElementById('nomeContato').value;
-    // Pega o que foi digitado e remove parênteses, espaços e traços
-    let telRaw = document.getElementById('telContato').value.replace(/\D/g,''); 
+    const nomeInput = document.getElementById('nomeContato');
+    const telInput = document.getElementById('telContato');
+    const nome = nomeInput.value.trim();
+    const telRaw = telInput.value.replace(/\D/g,''); 
     
-    if(nome && telRaw) { 
-        // Salva apenas os números puros
-        localStorage.setItem('contato_emergencia', JSON.stringify({nome, tel: telRaw})); 
-        carregarContatos(); 
+    if(!nome || telRaw.length < 10) {
+        alert('Por favor, preencha o nome e o telefone completo com DDD.');
+        return;
     }
+
+    const contatos = obterContatosSalvos();
+    if (contatos.length >= 3) {
+        alert('Você já cadastrou o limite de 3 contatos de confiança.');
+        return;
+    }
+
+    contatos.push({ nome, tel: telRaw });
+    localStorage.setItem('contatos_emergencia', JSON.stringify(contatos));
+    
+    nomeInput.value = '';
+    telInput.value = '';
+    carregarContatos(); 
 }
 
 function carregarContatos() {
-    const dados = JSON.parse(localStorage.getItem('contato_emergencia'));
+    const contatos = obterContatosSalvos();
     const lista = document.getElementById('listaContatos');
     const form = document.getElementById('formContato');
                 
-     if(dados) {
-        form.style.display = 'none';
-        
-        const numeroZap = dados.tel.startsWith('55') ? dados.tel : '55' + dados.tel;
-        // MENSAGEM DE SOCORRO GERAL (DENTRO DE MEUS CONTATOS)
-        const mensagemPredefinida = encodeURIComponent(`🚨 SOCORRO! ESTOU EM PERIGO. Por favor, chame a polícia (190) agora e informe que preciso de ajuda urgente. Não responda esta mensagem!`);
-        const linkZap = `https://api.whatsapp.com/send?phone=${numeroZap}&text=${mensagemPredefinida}`;
+    form.style.display = contatos.length >= 3 ? 'none' : 'block';
 
-        lista.innerHTML = `
+    if(contatos.length > 0) {
+        const mensagemPredefinida = encodeURIComponent(`🚨 SOCORRO! ESTOU EM PERIGO. Por favor, chame a polícia (190) agora e informe que preciso de ajuda urgente. Não responda esta mensagem!`);
+
+        lista.innerHTML = contatos.map((dados, index) => {
+            const numeroZap = dados.tel.startsWith('55') ? dados.tel : '55' + dados.tel;
+            const linkZap = `https://api.whatsapp.com/send?phone=${numeroZap}&text=${mensagemPredefinida}`;
+
+            return `
             <div style="background:white;padding:15px;border-radius:10px;border:1px solid #eee;text-align:center;">
                 <strong style="font-size: 1.1em; color: var(--text-main);">${dados.nome}</strong>
                 
-                <a href="tel:${dados.tel}" class="link-ligar">📞 LIGAR AGORA</a>
+                <a href="tel:${dados.tel}" class="link-ligar">📞 LIGAR PARA ${dados.nome.toUpperCase()}</a>
                 
                 <a href="${linkZap}" target="_blank" class="btn-whatsapp-discreto">
                     💬 Enviar Alerta de Socorro
                 </a>
                 
-                <br>
-                <button onclick="apagarContato()" style="background:none;border:none;color:#999;font-size:0.8em;text-decoration:underline;margin-top:15px;">
+                <button onclick="apagarContato(${index})" style="background:none;border:none;color:#999;font-size:0.8em;text-decoration:underline;margin-top:12px;cursor:pointer;">
                     🗑️ Apagar contato
                 </button>
             </div>`;
-    }else { 
-        form.style.display = 'block'; 
+        }).join('');
+    } else { 
         lista.innerHTML = ""; 
     }
 }
 
-function apagarContato() { if(confirm('Apagar contato?')) { localStorage.removeItem('contato_emergencia'); carregarContatos(); } }
+function apagarContato(index) { 
+    if(confirm('Apagar este contato?')) { 
+        const contatos = obterContatosSalvos();
+        contatos.splice(index, 1);
+        localStorage.setItem('contatos_emergencia', JSON.stringify(contatos));
+        carregarContatos(); 
+    } 
+}
+
 window.onload = carregarContatos;
 
-
-
-// Função de sair com "Disfarce de Bloco de Notas Real"
 function sairRapido() {
-    // 1. Esconde o app principal na hora (sem piscar)
     const container = document.querySelector('.container');
     if(container) container.style.display = 'none';
     
     const botaoSair = document.querySelector('.sair');
     if(botaoSair) botaoSair.style.display = 'none';
 
-    // 2. Checa a conexão
     if (navigator.onLine) {
-        // COM INTERNET: Vai para a busca do Google de receita de bolo
         window.location.replace("https://www.google.com/search?q=receita+de+bolo+simples");
     } else {
-        // SEM INTERNET: Mostra a Lista de Compras interna
         const listaFalsa = document.getElementById('telaDisfarceOffline');
         if(listaFalsa) {
             listaFalsa.style.display = 'block';
-            document.title = "Lista de Compras"; // Muda o nome da aba do navegador
+            document.title = "Lista de Compras";
         }
     }
 }
-    
-    
-  // Camuflagem da aba do navegador quando a usuária troca de janela
+
+// Atalho de emergência no teclado: apertar ESC duas vezes rapidamente aciona o Sair Rápido
+let ultimoEsc = 0;
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        const agora = Date.now();
+        if (agora - ultimoEsc < 600) {
+            sairRapido();
+        }
+        ultimoEsc = agora;
+    }
+});
+
+// Camuflagem da aba do navegador quando a usuária troca de janela
 window.onblur = function () { document.title = "Receita de Bolo Simples"; }
 window.onfocus = function () { document.title = "Bloco de Notas"; }
 
 // Registro do Service Worker para funcionar Offline
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
+    navigator.serviceWorker.register('./sw.js');
 }
 </script>
 </body>
-    </html>
+</html>

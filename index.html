@@ -431,9 +431,6 @@
     </div>
 </details>
 
-     
-     
-
        <details>
     <summary>🔄 O Ciclo da Violência</summary>
     <div style="margin-top: 10px;">
@@ -444,13 +441,9 @@
         • <b>2. 💥 Explosão:</b> O descontrole acontece — pode ser agressão física, xingamentos, ameaças, humilhação ou quebrar objetos.<br>
         • <b>3. 💐 Lua de Mel:</b> Ele pede perdão, chora, promete mudar, dá presentes ou tenta colocar a culpa do que fez em você ou no estresse.</p>
 
-      
-
         <p style="margin-bottom: 0;"><b>💡 Dica da Oficiala:</b> Na fase da "Lua de Mel", muitas mulheres acreditam na mudança e desistem do pedido de ajuda. Lembre-se: sem tratamento ou intervenção da Justiça, o ciclo volta a girar — e cada vez mais rápido. Guarde prints, áudios e fotos com alguém de confiança antes de apagar do seu celular.</p>
     </div>
 </details>
-
-
 
         <details>
             <summary>⚖️ A Medida Protetiva</summary>
@@ -729,7 +722,7 @@
 
     <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
         <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 14px; text-align: justify;">
-            <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido  para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
+            <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
         </p>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
     </div>
@@ -747,7 +740,7 @@
         <li><input type="checkbox"> Papel higiênico</li>
     </ul>
     <p id="dataDisfarce" style="color: #bbb; font-size: 0.75em; margin-top: 30px;"></p>
-</div> 
+</div>
 
 <script>
 const passosFuga = [ 
@@ -759,6 +752,19 @@ const passosFuga = [
     "Saia agora e procure um lugar público ou a casa de alguém de confiança.", 
     "Se o agressor estiver por perto, ligue 190 imediatamente." 
 ];
+
+let marcouTravaSecao = false;
+
+function armarTravaSecao() {
+    if (!marcouTravaSecao) {
+        history.pushState({ secaoAberta: true }, '');
+        marcouTravaSecao = true;
+    }
+}
+
+function limparTravaSecao() {
+    marcouTravaSecao = false;
+}
 
 function obterContatosSalvos() {
     const antigo = localStorage.getItem('contato_emergencia');
@@ -790,6 +796,8 @@ function iniciarFuga() {
     });
     
     box.style.display = 'block';
+    armarTravaSecao();
+
     const listaDireta = passosFuga.map((passo, index) => `<b>${index + 1}.</b> ${passo}`).join('<br><br>');
     
     const contatos = obterContatosSalvos();
@@ -849,6 +857,8 @@ function cancelarFuga() {
 
     const btnCopiar = document.getElementById('btnCopiarAjuda');
     if (btnCopiar) btnCopiar.style.display = 'block';
+
+    limparTravaSecao();
     
     setTimeout(() => {
         window.scrollTo(0, 0);
@@ -857,12 +867,15 @@ function cancelarFuga() {
 
 function toggle(id){
     const secoes = ['emergencia', 'violencia', 'fuga', 'varas', 'rede', 'defensoria', 'fluxoFuga', 'saude'];
+    let abriuAlguma = false;
+
     secoes.forEach(s => {
         const el = document.getElementById(s);
         if (el) {
             if (s === id) {
                 const estaFechado = (el.style.display === 'none' || el.style.display === '');
                 el.style.display = estaFechado ? 'block' : 'none';
+                abriuAlguma = estaFechado;
                 
                 if (estaFechado) {
                     setTimeout(() => {
@@ -874,6 +887,12 @@ function toggle(id){
             }
         }
     });
+
+    if (abriuAlguma) {
+        armarTravaSecao();
+    } else {
+        limparTravaSecao();
+    }
     
     if(id === 'emergencia') carregarContatos();
 }
@@ -884,6 +903,8 @@ function finalizarLeitura() {
         const el = document.getElementById(id);
         if (el) el.style.display = 'none';
     });
+
+    limparTravaSecao();
 
     window.scrollTo({
         top: 0,
@@ -1071,6 +1092,28 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+// Se estiver em outra tela: 1º toque volta para a inicial e 2º toque sai.
+// Se já estiver na tela inicial: o toque já sai do aplicativo.
+window.addEventListener('popstate', function () {
+    const fluxoFuga = document.getElementById('fluxoFuga');
+    if (fluxoFuga && fluxoFuga.style.display === 'block') {
+        cancelarFuga();
+        return;
+    }
+
+    const secoes = ['emergencia', 'violencia', 'fuga', 'varas', 'rede', 'defensoria', 'saude'];
+    for (const id of secoes) {
+        const el = document.getElementById(id);
+        if (el && el.style.display === 'block') {
+            finalizarLeitura();
+            return;
+        }
+    }
+
+    // Já está na tela inicial: deixa o navegador/PWA sair naturalmente
+    limparTravaSecao();
+});
+
 window.onblur = function () { document.title = "Receita de Bolo Simples"; }
 window.onfocus = function () { document.title = "Bloco de Notas"; }
 
@@ -1087,7 +1130,6 @@ if ('serviceWorker' in navigator) {
         };
     });
 }
-
 </script>
 </body>
 </html>

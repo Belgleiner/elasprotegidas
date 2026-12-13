@@ -129,23 +129,18 @@
     .input-contato { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
     .input-busca-faq { width: 100%; padding: 10px 12px; margin-top: 12px; border: 1.5px solid #e6c2ca; border-radius: 8px; box-sizing: border-box; font-size: 0.9em; background: #fffdfd; color: var(--text-main); }
     .btn-salvar { background: var(--color-primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; font-weight: bold; }
-    
-    .btn-copiar-rapido {
+
+    .btn-limpar-todos {
         width: 100%;
         padding: 11px 12px;
-        margin-top: 12px;
+        margin-top: 10px;
         border-radius: 10px;
-        border: 1.5px dashed var(--color-primary);
-        background: #fffdfd;
-        color: var(--text-label);
-        font-weight: 700;
-        font-size: 0.85em;
+        border: 1px solid #f5c6cb;
+        background: #fff5f5;
+        color: var(--color-danger);
+        font-weight: bold;
+        font-size: 0.9em;
         cursor: pointer;
-        transition: 0.2s;
-    }
-
-    .btn-copiar-rapido:hover {
-        background: var(--bg-box);
     }
 
     .link-ligar { display: block; margin-top: 10px; color: #d9534f; font-weight: bold; text-decoration: none; text-align: center; border: 2px solid #d9534f; padding: 10px; border-radius: 8px; font-size: 1.05em; }
@@ -284,10 +279,6 @@
         <button class="btn normal" onclick="toggle('varas')">🏛️ Varas de Violência (TJPE)</button>
     </div>
 
-    <button id="btnCopiarAjuda" class="btn-copiar-rapido" onclick="copiarInformacoesAjuda()">
-        📋 Copiar contatos e links essenciais de ajuda
-    </button>
-
     <!-- SEÇÃO SAÚDE -->
     <div id="saude" class="resultado">
         <strong style="color: var(--color-primary);">🏥 Onde buscar ajuda médica agora?</strong><br><br>
@@ -403,7 +394,7 @@
         </div>
 
         <div style="background: #fff9f0; padding: 12px; border-radius: 8px; border: 1px solid #ffe0b2; margin-bottom: 20px; font-size: 0.88em; color: #7a4a52; line-height: 1.5;">
-            🌸 <b>Prioridade e Acessibilidade:</b> <b>Gestantes, puérperas, idosas e pessoas com deficiência</b> têm direito a atendimento prioritário na rede de proteção e saúde. O 190 não atender em Libras, use seus contatos de emergência ou o WhatsApp 180 (com suporte em Libras).
+            🌸 <b>Prioridade e Acessibilidade:</b> <b>Gestantes, puérperas, idosas e pessoas com deficiência</b> têm direito a atendimento prioritário na rede de proteção e saúde. O 190 não atende em Libras, use seus contatos de emergência ou o WhatsApp 180 (com suporte em Libras).
         </div>
 
         <strong style="color: var(--color-primary);">🛑 O Ciclo e os Tipos</strong><br><br>
@@ -717,7 +708,7 @@
     <div id="fluxoFuga" class="resultado"></div>  
 
     <div class="alerta-seguranca"> 
-        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece como <strong>Bloco de Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
+        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece como <strong>Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
     </div>
 
     <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
@@ -781,13 +772,31 @@ function obterContatosSalvos() {
     return lista;
 }
 
+function botaoApagarTodosHtml(origem) {
+    return `
+        <button onclick="apagarTodosContatos('${origem}')" class="btn-limpar-todos">
+            🗑️ Apagar todos os contatos salvos
+        </button>
+    `;
+}
+
+function apagarTodosContatos(origem) {
+    if (confirm('Apagar todos os contatos de emergência salvos deste aparelho?')) {
+        localStorage.removeItem('contatos_emergencia');
+        localStorage.removeItem('contato_emergencia');
+        if (origem === 'fuga') {
+            iniciarFuga();
+        } else {
+            carregarContatos();
+        }
+    }
+}
+
 function iniciarFuga() {
     const box = document.getElementById('fluxoFuga');
     const grid = document.querySelector('.botoes-grid');
-    const btnCopiar = document.getElementById('btnCopiarAjuda');
     
     grid.style.display = 'none';
-    if (btnCopiar) btnCopiar.style.display = 'none';
 
     const secoesParaFechar = ['emergencia', 'violencia', 'fuga', 'varas', 'rede', 'defensoria', 'saude'];
     secoesParaFechar.forEach(id => {
@@ -813,7 +822,7 @@ function iniciarFuga() {
             <button onclick="window.open('${linkZap}', '_blank')" style="width:100%; padding:16px; border-radius:12px; border:none; background: var(--color-secondary); color:white; font-weight:bold; font-size:1em; cursor:pointer; margin-top:10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
                 💬 AVISAR ${c.nome.toUpperCase()} (ESTOU EM FUGA)
             </button>`;
-        }).join('');
+        }).join('') + botaoApagarTodosHtml('fuga');
     }
 
     box.innerHTML = `
@@ -854,9 +863,6 @@ function cancelarFuga() {
     
     const grid = document.querySelector('.botoes-grid');
     if (grid) grid.style.display = 'grid';
-
-    const btnCopiar = document.getElementById('btnCopiarAjuda');
-    if (btnCopiar) btnCopiar.style.display = 'block';
 
     limparTravaSecao();
     
@@ -944,50 +950,6 @@ function filtrarFaq() {
     }
 }
 
-function copiarInformacoesAjuda() {
-    const textoAjuda = [
-        "Canais e links essenciais de apoio (PE):",
-        "- Polícia Militar (emergência): 190",
-        "- Central da Mulher: 180 | WhatsApp 180 (também em Libras): https://api.whatsapp.com/send?phone=556196100180&text=Oi",
-        "- Disque 100 (crianças, adolescentes e idosos): 100",
-        "- Pedir medida protetiva (TJPE): https://medidaprotetiva.svc.tjpe.jus.br/",
-        "- Delegacia Online da Mulher (PE): https://197mulher.pe.gov.br/app/#/",
-        "- Defensoria Pública (PE): 0800 081 0129 | NUDEM WhatsApp: (81) 99488-2217"
-    ].join("\n");
-
-    const btn = document.getElementById('btnCopiarAjuda');
-    const feedbackSucesso = () => {
-        if (!btn) return;
-        const original = btn.innerHTML;
-        btn.innerHTML = "✅ Informações copiadas!";
-        setTimeout(() => { btn.innerHTML = original; }, 2200);
-    };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textoAjuda).then(feedbackSucesso).catch(() => {
-            copiarFallback(textoAjuda, feedbackSucesso);
-        });
-    } else {
-        copiarFallback(textoAjuda, feedbackSucesso);
-    }
-}
-
-function copiarFallback(texto, callback) {
-    const area = document.createElement('textarea');
-    area.value = texto;
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    try {
-        document.execCommand('copy');
-        if (callback) callback();
-    } catch (e) {
-        alert("Não foi possível copiar automaticamente.");
-    }
-    document.body.removeChild(area);
-}
-
 function salvarContato() {
     const nomeInput = document.getElementById('nomeContato');
     const telInput = document.getElementById('telContato');
@@ -1023,7 +985,7 @@ function carregarContatos() {
     if(contatos.length > 0) {
         const mensagemPredefinida = encodeURIComponent(`🚨 SOCORRO! ESTOU EM PERIGO. Por favor, chame a polícia (190) agora e informe que preciso de ajuda urgente. Não responda esta mensagem!`);
 
-        lista.innerHTML = contatos.map((dados, index) => {
+        const cardsHtml = contatos.map((dados, index) => {
             const numeroZap = dados.tel.startsWith('55') ? dados.tel : '55' + dados.tel;
             const linkZap = `https://api.whatsapp.com/send?phone=${numeroZap}&text=${mensagemPredefinida}`;
 
@@ -1042,6 +1004,8 @@ function carregarContatos() {
                 </button>
             </div>`;
         }).join('');
+
+        lista.innerHTML = cardsHtml + botaoApagarTodosHtml('emergencia');
     } else { 
         lista.innerHTML = ""; 
     }

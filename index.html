@@ -30,15 +30,15 @@
     
     .container { background: var(--bg-container); width: 100%; max-width: 450px; padding: 25px; margin: 0 auto; min-height: 100vh; border-top: 8px solid var(--color-primary); box-sizing: border-box; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
     
-    h1 { color: var(--color-primary); margin-bottom: 5px; font-size: 1.5em; }
-    .subtitulo { font-size: 0.85em; color: #888; margin-bottom: 20px; cursor: pointer; }
+    h1 { color: var(--color-primary); margin-bottom: 6px; font-size: 1.55em; }
+    .subtitulo { font-size: 0.95rem; color: #777; margin-bottom: 20px; cursor: pointer; line-height: 1.45; }
     
     .botoes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     
     .btn-legenda {
-        font-size: 0.72em !important;
+        font-size: 0.78em !important;
         font-weight: 500 !important;
-        line-height: 1.2 !important;
+        line-height: 1.25 !important;
         background: rgba(255, 255, 255, 0.2);
         padding: 4px 8px;
         border-radius: 6px;
@@ -66,7 +66,7 @@
         text-align: center; 
         cursor: pointer; 
         transition: 0.3s; 
-        font-size: 0.95em; 
+        font-size: 0.96em; 
         box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         -webkit-user-select: none;
         -ms-user-select: none;
@@ -110,8 +110,8 @@
         text-align: left; 
         border-left: 6px solid var(--color-secondary); 
         display: none; 
-        font-size: 0.95em; 
-        line-height: 1.6; 
+        font-size: 1rem; 
+        line-height: 1.65; 
     }
 
     .resultado a {
@@ -119,16 +119,16 @@
         text-align: center;
         text-decoration: none;
         font-weight: bold;
-        font-size: 0.95em;
+        font-size: 0.96rem;
         padding: 12px;
         border-radius: 8px;
         margin-top: 15px;
         transition: 0.3s;
     }
     
-    .input-contato { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
-    .input-busca-faq { width: 100%; padding: 10px 12px; margin-top: 12px; border: 1.5px solid #e6c2ca; border-radius: 8px; box-sizing: border-box; font-size: 0.9em; background: #fffdfd; color: var(--text-main); }
-    .btn-salvar { background: var(--color-primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; font-weight: bold; }
+    .input-contato { width: 100%; padding: 11px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 0.96rem; }
+    .input-busca-faq { width: 100%; padding: 11px 12px; margin-top: 12px; border: 1.5px solid #e6c2ca; border-radius: 8px; box-sizing: border-box; font-size: 0.94rem; background: #fffdfd; color: var(--text-main); }
+    .btn-salvar { background: var(--color-primary); color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; cursor: pointer; margin-top: 5px; font-weight: bold; font-size: 0.96rem; }
 
     .btn-limpar-todos {
         width: 100%;
@@ -139,7 +139,7 @@
         background: #fff5f5;
         color: var(--color-danger);
         font-weight: bold;
-        font-size: 0.9em;
+        font-size: 0.92rem;
         cursor: pointer;
     }
 
@@ -154,28 +154,38 @@
         padding: 8px 12px; 
         border: none; 
         border-radius: 8px; 
-        font-size: 0.75em; 
+        font-size: 0.8rem; 
         font-weight: bold; 
         z-index: 1000;
         cursor: pointer; 
         opacity: 0.9; 
     }
     
-    .alerta-seguranca { margin-top: 20px; padding: 15px; border-radius: 10px; background: #fff5f5; border: 1px solid #ffcccc; color: #d9534f; font-size: 0.8em; line-height: 1.4; font-weight: 500; }
+    .alerta-seguranca { 
+        margin-top: 22px; 
+        padding: 16px; 
+        border-radius: 12px; 
+        background: #fff5f5; 
+        border: 1px solid #ffcccc; 
+        color: #d9534f; 
+        font-size: 0.92rem; 
+        line-height: 1.55; 
+        font-weight: 500; 
+    }
     
-    /* Botão discreto de instalação disfarçada */
+    /* Botão discreto de instalação disfarçada (tamanho ampliado) */
     .btn-instalar-discreto {
         display: none; /* Exibido via JS apenas se instalável e fora do modo app */
         align-items: center;
         justify-content: center;
-        gap: 6px;
-        margin: 12px auto 0 auto;
+        gap: 7px;
+        margin: 14px auto 0 auto;
         background: #ffffff;
         color: var(--text-label);
-        border: 1px solid #e6c2ca;
-        padding: 8px 14px;
+        border: 1.5px solid var(--color-secondary);
+        padding: 10px 18px;
         border-radius: 99px;
-        font-size: 0.8em;
+        font-size: 0.92rem;
         font-weight: 700;
         cursor: pointer;
         font-family: inherit;
@@ -183,7 +193,8 @@
     }
 
     .btn-instalar-discreto:hover {
-        background: var(--bg-box);
+        background: var(--color-primary);
+        color: #ffffff;
         border-color: var(--color-primary);
     }
 
@@ -202,46 +213,55 @@
     .modal-ios-box {
         background: #ffffff;
         border-radius: 16px;
-        max-width: 380px;
+        max-width: 390px;
         width: 100%;
-        padding: 20px;
+        padding: 22px;
         text-align: left;
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
         border-top: 5px solid var(--color-primary);
-        font-size: 0.88rem;
+        font-size: 0.95rem;
         color: var(--text-main);
     }
 
     .modal-ios-box h3 {
         margin: 0 0 10px 0;
         color: var(--color-primary);
-        font-size: 1.05rem;
+        font-size: 1.12rem;
     }
 
     .modal-ios-box ol {
-        margin: 0 0 14px 0;
+        margin: 0 0 16px 0;
         padding-left: 20px;
-        line-height: 1.6;
+        line-height: 1.65;
     }
 
     .btn-fechar-ios {
         width: 100%;
-        padding: 10px;
+        padding: 12px;
         border: none;
         border-radius: 10px;
         background: var(--color-primary);
         color: #ffffff;
-        font-weight: 600;
+        font-weight: 700;
+        font-size: 0.95rem;
         cursor: pointer;
         font-family: inherit;
     }
 
-    .aviso { margin-top: 30px; font-size: 0.75em; color: #999; line-height: 1.5; cursor: pointer; }
-    .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.2em; }
+    .aviso { 
+        margin-top: 30px; 
+        font-size: 0.86rem; 
+        color: #777; 
+        line-height: 1.55; 
+        cursor: pointer; 
+        border-top: 1px solid #eeeeee; 
+        padding-top: 18px;
+    }
+    .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.25em; }
     
     details { 
         background: white; 
-        padding: 12px; 
+        padding: 13px; 
         border-radius: 10px; 
         margin-bottom: 10px; 
         border: 1px solid #f0f0f0; 
@@ -252,7 +272,16 @@
         font-weight: 700; 
         cursor: pointer; 
         color: var(--text-label); 
-        font-size: 1em;
+        font-size: 1.02rem;
+    }
+
+    #listaFaq summary {
+        font-size: 0.95rem !important;
+    }
+
+    #listaFaq p, #listaFaq div {
+        font-size: 0.93rem !important;
+        line-height: 1.6;
     }
 
     .btn-whatsapp-discreto {
@@ -260,7 +289,7 @@
         text-align: center;
         text-decoration: none;
         font-weight: bold;
-        font-size: 0.95em;
+        font-size: 0.96rem;
         padding: 12px;
         border-radius: 8px;
         margin-top: 10px;
@@ -281,8 +310,8 @@
         border: 1px solid #ffeeba;
         margin-bottom: 15px;
         color: #856404;
-        font-size: 0.9em;
-        line-height: 1.5;
+        font-size: 0.95rem;
+        line-height: 1.55;
         text-align: left;
     }
 
@@ -429,7 +458,7 @@
 
         <a href="https://portal.saude.pe.gov.br/" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 10px; border-radius: 8px; display: block; text-align: center;">🔗 Site da Secretaria Estadual de Saúde (SES-PE)</a>
     
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
@@ -441,7 +470,7 @@
         <div id="formContato">
             <p style="display: block; margin-bottom: 10px;">Adicione pessoas de confiança que podem te ajudar e receber uma mensagem de urgência. <b>Lembre de colocar o DDD.</b> <br><br>
             🤟 <b>Para mulheres surdas:</b> Esta pessoa será quem <b>vai ligar para a polícia (190) por você</b>. <br>
-            <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+            <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.94rem; color: #d9534f; line-height: 1.5;">
                 ⚠️ <b>Atenção:</b> Ao cadastrar, estas pessoas poderão receber uma mensagem de socorro via WhatsApp quando você precisar.
             </div>
             </p>
@@ -452,21 +481,21 @@
 
         <div id="listaContatos" style="margin-top: 15px; display: grid; gap: 12px;"></div>
           
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
 
     <!-- SEÇÃO ENTENDA A VIOLÊNCIA -->
     <div id="violencia" class="resultado">
-        <div style="background: #fffafa; padding: 15px; border-radius: 8px; border: 1px solid #ffeded; margin-bottom: 20px; line-height: 1.5;">
+        <div style="background: #fffafa; padding: 15px; border-radius: 8px; border: 1px solid #ffeded; margin-bottom: 20px; line-height: 1.55;">
             <strong style="color: var(--color-primary);">Você não tem culpa.</strong><br>
             <span style="color: var(--text-label);">
                 A violência nunca é justificada. Ela começa no controle, no silêncio e no medo. Identificar esses sinais é o seu primeiro passo para a liberdade.
             </span>
         </div>
 
-        <div style="background: #fff9f0; padding: 12px; border-radius: 8px; border: 1px solid #ffe0b2; margin-bottom: 20px; font-size: 0.88em; color: #7a4a52; line-height: 1.5;">
+        <div style="background: #fff9f0; padding: 12px; border-radius: 8px; border: 1px solid #ffe0b2; margin-bottom: 20px; font-size: 0.94rem; color: #7a4a52; line-height: 1.55;">
             🌸 <b>Prioridade e Acessibilidade:</b> <b>Gestantes, puérperas, idosas e pessoas com deficiência</b> têm direito a atendimento prioritário na rede de proteção e saúde. O 190 não atende em Libras, use seus contatos de emergência ou o WhatsApp 180 (com suporte em Libras).
         </div>
 
@@ -486,7 +515,7 @@
 - <b>Digital:</b> Vazar fotos/vídeos íntimos, invadir contas ou rastrear seu celular.
         </p>
 
-        <div style="background-color: #eef6ff; border-left: 4px solid #2b7de9; border-radius: 8px; padding: 10px; margin: 10px 0; font-size: 0.92em;">
+        <div style="background-color: #eef6ff; border-left: 4px solid #2b7de9; border-radius: 8px; padding: 10px; margin: 10px 0; font-size: 0.95rem;">
             <p style="margin: 0 0 6px 0;"><b>🚨 Atenção:</b> Não precisa ter marca roxa para ser violência.</p>
             <p style="margin: 0;"><b>👶 Lei Henry Borel:</b> Crianças e adolescentes que presenciam agressões também são vítimas. Em risco imediato, acione o <b>190</b>, <b>Conselho Tutelar</b> ou <b>Disque 100</b>.</p>
         </div>
@@ -518,7 +547,7 @@
 - <b>⏰ Prazo Urgente:</b> Após o pedido, o juiz tem até <b>48 horas</b> para decidir sobre a sua proteção.<br>
 - <b>🆓 100% Gratuito e Sem Burocracia:</b> Você <b>NÃO precisa de B.O.</b> anterior, nem de advogado nesta etapa, nem de fotos ou testemunhas para pedir.<br>
 - <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
-                <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.9em; color: #004085; line-height: 1.4;">
+                <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.94rem; color: #004085; line-height: 1.5;">
                     <strong>📸 Dica sobre Fotos e Provas:</strong><br>
                     Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados, registros de perseguição ou prints de ameaças</b> fortalecem muito o pedido. 
                     <br>⚠️ <b>Segurança:</b> Envie as fotos para o e-mail de alguém de confiança e apague da galeria para que ele não veja.
@@ -529,33 +558,33 @@
 
         <!-- FAQ COM BUSCA RÁPIDA -->
         <details id="caixaFaq" style="background: white; border: 2px solid var(--color-primary); margin-top: 25px; border-radius: 10px; padding: 12px;">
-            <summary style="font-size: 1.05em; color: var(--color-primary); font-weight: bold; text-align: center; cursor: pointer;">❓ Clique aqui para abrir as Dúvidas Rápidas (FAQ)</summary>
+            <summary style="font-size: 1.05rem; color: var(--color-primary); font-weight: bold; text-align: center; cursor: pointer;">❓ Clique aqui para abrir as Dúvidas Rápidas (FAQ)</summary>
             
             <input type="text" id="filtroFaq" class="input-busca-faq" placeholder="🔎 Buscar dúvida (ex: filhos, casa, pensão, aluguel, pet, emprego)..." oninput="filtrarFaq()">
-            <div id="semResultadosFaq" style="display:none; text-align:center; font-size:0.85em; color:#888; padding:12px 4px;">
+            <div id="semResultadosFaq" style="display:none; text-align:center; font-size:0.9rem; color:#888; padding:12px 4px;">
                 Nenhuma dúvida encontrada para esse termo. Tente palavras como <b>filhos</b>, <b>casa</b>, <b>pensão</b> ou <b>aluguel</b>.
             </div>
 
             <div id="listaFaq" style="display: grid; gap: 8px; margin-top: 12px;">
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">👤 Como ele é avisado?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">O <b>Oficial de Justiça</b> entrega a ordem via WhatsApp ou presencialmente. Ele é obrigado a cumprir a distância ou se afastar na hora.</p>
+                    <summary>👤 Como ele é avisado?</summary>
+                    <p style="margin-top: 10px;">O <b>Oficial de Justiça</b> entrega a ordem via WhatsApp ou presencialmente. Ele é obrigado a cumprir a distância ou se afastar na hora.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🏠 E se ele tiver que sair de casa?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">O Oficial de Justiça entra em contato com você para saber se ele ainda está lá e vai ao local. Ele é obrigado a <b>sair da casa imediatamente</b>.<br><br>
+                    <summary>🏠 E se ele tiver que sair de casa?</summary>
+                    <p style="margin-top: 10px;">O Oficial de Justiça entra em contato com você para saber se ele ainda está lá e vai ao local. Ele é obrigado a <b>sair da casa imediatamente</b>.<br><br>
                     <b>💡 Dica da Oficiala:</b> O Oficial geralmente liga para você antes para planejar a chegada com segurança. <b>Atenda ligações de números desconhecidos</b> ou responda no WhatsApp, e avise se o agressor está <b>armado ou se há riscos</b> escondidos. Nós estamos lá para garantir que a ordem do juiz seja cumprida.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🔒 Posso trocar as fechaduras da casa?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> Se o juiz determinou o afastamento dele, você <b>pode e deve trocar as fechaduras</b> para sua segurança.</p>
+                    <summary>🔒 Posso trocar as fechaduras da casa?</summary>
+                    <p style="margin-top: 10px;"><b>Sim!</b> Se o juiz determinou o afastamento dele, você <b>pode e deve trocar as fechaduras</b> para sua segurança.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🗝️ A casa passa a ser minha se ele for afastado?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em; line-height: 1.5;">
+                    <summary>🗝️ A casa passa a ser minha se ele for afastado?</summary>
+                    <p style="margin-top: 10px;">
                         <b>Não automaticamente.</b> O afastamento dele é para sua segurança imediata. <br><br>
                         A decisão definitiva sobre quem fica com o imóvel e os bens do casal só acontece depois, no processo de Divórcio. <br><br>
                         A Medida Protetiva garante que <b>você e seus filhos fiquem no imóvel agora</b>, não importa quem paga o aluguel ou se a casa está no nome dele.
@@ -563,40 +592,40 @@
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🚫 E se ele se recusar a sair?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">O Oficial de Justiça aciona o apoio policial e retira o agressor de casa à força, se necessário, para garantir sua segurança.</p>
+                    <summary>🚫 E se ele se recusar a sair?</summary>
+                    <p style="margin-top: 10px;">O Oficial de Justiça aciona o apoio policial e retira o agressor de casa à força, se necessário, para garantir sua segurança.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">⛔ E se ele não estiver em casa na hora?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">O Oficial de Justiça informa por telefone (ou vai até onde ele estiver) avisando que ele <b>não pode mais retornar para casa</b> sob pena de <b>🚨 prisão</b>.</p>
+                    <summary>⛔ E se ele não estiver em casa na hora?</summary>
+                    <p style="margin-top: 10px;">O Oficial de Justiça informa por telefone (ou vai até onde ele estiver) avisando que ele <b>não pode mais retornar para casa</b> sob pena de <b>🚨 prisão</b>.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🏡 Se eu sair de casa, perco meus direitos?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Não.</b> Sair de casa para fugir da violência <b>não é "abandono de lar"</b>. Você mantém seus direitos sobre a casa e seus bens. Além disso, o juiz pode ordenar que o agressor saia para que <b>você e seus filhos voltem com segurança</b>.</p>
+                    <summary>🏡 Se eu sair de casa, perco meus direitos?</summary>
+                    <p style="margin-top: 10px;"><b>Não.</b> Sair de casa para fugir da violência <b>não é "abandono de lar"</b>. Você mantém seus direitos sobre a casa e seus bens. Além disso, o juiz pode ordenar que o agressor saia para que <b>você e seus filhos voltem com segurança</b>.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🎒 Posso pegar minhas coisas ou voltar para casa?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim.</b> Se você quiser sair de casa, pode pedir acompanhamento policial para retirar seus pertences pessoais e de trabalho. Se quiser morar na casa de novo, o Juiz dará uma ordem de recondução.<br><br>
+                    <summary>🎒 Posso pegar minhas coisas ou voltar para casa?</summary>
+                    <p style="margin-top: 10px;"><b>Sim.</b> Se você quiser sair de casa, pode pedir acompanhamento policial para retirar seus pertences pessoais e de trabalho. Se quiser morar na casa de novo, o Juiz dará uma ordem de recondução.<br><br>
                     <b>🚨 Nunca volte sozinha!</b> Mesmo que ele não esteja no local, <b>ligue para o 190</b> ou vá à Delegacia e solicite acompanhamento para entrar na casa com segurança. Se não conseguir ajuda, fale com um Defensor Público ou no Fórum.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">💰 Eu e meus filhos temos direito a pensão?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> No próprio pedido de Medida Protetiva, o juiz pode fixar "alimentos provisionais", que é uma pensão paga imediatamente (<b>inclusive com desconto direto no salário dele</b>, se tiver emprego formal) para garantir o sustento de vocês.</p>
+                    <summary>💰 Eu e meus filhos temos direito a pensão?</summary>
+                    <p style="margin-top: 10px;"><b>Sim!</b> No próprio pedido de Medida Protetiva, o juiz pode fixar "alimentos provisionais", que é uma pensão paga imediatamente (<b>inclusive com desconto direto no salário dele</b>, se tiver emprego formal) para garantir o sustento de vocês.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🏘️ Não tenho para onde ir nem dinheiro para alugar um lugar. Tenho ajuda?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Sim!</b> A Lei 14.674/2023 garante o direito ao <b>Auxílio-Aluguel</b> pago pelo poder público (por até 6 meses) para mulheres em situação de violência doméstica que precisam sair de casa e não têm condições financeiras. Você pode pedir isso junto com a Medida Protetiva ou na Defensoria Pública.</p>
+                    <summary>🏘️ Não tenho para onde ir nem dinheiro para alugar um lugar. Tenho ajuda?</summary>
+                    <p style="margin-top: 10px;"><b>Sim!</b> A Lei 14.674/2023 garante o direito ao <b>Auxílio-Aluguel</b> pago pelo poder público (por até 6 meses) para mulheres em situação de violência doméstica que precisam sair de casa e não têm condições financeiras. Você pode pedir isso junto com a Medida Protetiva ou na Defensoria Pública.</p>
                 </details>
 
                 <!-- LEI HENRY BOREL -->
                 <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
-                    <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🧸 E se meus filhos sofrerem ameaças ou agressões? (Lei Henry Borel)</summary>
-                    <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
+                    <summary style="color: #d81b60; font-weight: bold;">🧸 E se meus filhos sofrerem ameaças ou agressões? (Lei Henry Borel)</summary>
+                    <div style="margin-top: 10px;">
                         A Lei Henry Borel (Lei 14.344/2022) garante medidas protetivas específicas e urgentes para crianças e adolescentes vítimas de violência doméstica e familiar:<br><br>
 - <b>Proteção direta aos filhos:</b> O juiz pode proibir o agressor de se aproximar da criança, da escola e de locais que ela frequenta, além de suspender visitas ou o poder familiar.<br>
 - <b>Afastamento imediato:</b> Assim como na Lei Maria da Penha, o agressor pode ser afastado do lar para proteger os filhos.<br>
@@ -606,18 +635,18 @@
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">🧒 Como ficam as visitas aos filhos?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;">A prioridade é a <b>segurança</b>. Se as visitas forem permitidas, o pai não pode chegar perto de você: ele deve enviar uma pessoa de confiança para buscar e entregar as crianças. Se <b>⚠️ houver risco</b> para as crianças (Lei Henry Borel), o juiz pode <b>suspender</b> as visitas ou determinar que ocorram em local público com fiscalização.</p>
+                    <summary>🧒 Como ficam as visitas aos filhos?</summary>
+                    <p style="margin-top: 10px;">A prioridade é a <b>segurança</b>. Se as visitas forem permitidas, o pai não pode chegar perto de você: ele deve enviar uma pessoa de confiança para buscar e entregar as crianças. Se <b>⚠️ houver risco</b> para as crianças (Lei Henry Borel), o juiz pode <b>suspender</b> as visitas ou determinar que ocorram em local público com fiscalização.</p>
                 </details>
 
                 <details style="background: #fdf7fa;">
-                    <summary style="font-size: 0.85em;">💼 Posso perder o emprego ou ser prejudicada no trabalho se me afastar?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>Não!</b> A Lei Maria da Penha garante a <b>manutenção do seu vínculo empregatício por até 6 meses</b> quando o afastamento for necessário para sua segurança, além da proteção à sua situação funcional/trabalhista (como acesso a afastamento ou transferência quando houver risco à sua integridade).</p>
+                    <summary>💼 Posso perder o emprego ou ser prejudicada no trabalho se me afastar?</summary>
+                    <p style="margin-top: 10px;"><b>Não!</b> A Lei Maria da Penha garante a <b>manutenção do seu vínculo empregatício por até 6 meses</b> quando o afastamento for necessário para sua segurança, além da proteção à sua situação funcional/trabalhista (como acesso a afastamento ou transferência quando houver risco à sua integridade).</p>
                 </details>
 
                 <details style="background: #fffafa; border: 1.5px solid #ffb6c1;">
-                    <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🐾 E os animais de estimação?</summary>
-                    <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
+                    <summary style="color: #d81b60; font-weight: bold;">🐾 E os animais de estimação?</summary>
+                    <div style="margin-top: 10px;">
                         A Lei Maria da Penha também protege seus animais! Se ele ameaça o pet para te atingir, isso é crime (Lei 15.392/2026). A Justiça permite:<br>
 - <b>Distância do pet:</b> A medida protetiva agora impede que o agressor chegue perto de você e também do seu animal de estimação.<br>
 - <b>Guarda por segurança:</b> Em casos de violência, quem fica com o bicho não é decidido pelo valor do animal, mas sim para garantir a segurança da vítima e evitar chantagens.<br>
@@ -627,30 +656,30 @@
                 </details>
               
                 <details style="background: #eef7ff; border: 1px solid #cce5ff;">
-                    <summary style="font-size: 0.85em; color: #004085; font-weight: bold;">🩹 Tenho direito a tratar as marcas físicas?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em; line-height: 1.6; color: #004085;">
+                    <summary style="color: #004085; font-weight: bold;">🩹 Tenho direito a tratar as marcas físicas?</summary>
+                    <p style="margin-top: 10px; color: #004085;">
                         <b>Sim!</b> A Lei 13.239/2015 garante que o SUS realize <b>cirurgias plásticas reparadoras gratuitas</b>. Como Fisioterapeuta, reforço que você também tem direito à <b>reabilitação física prioritária</b> para recuperar movimentos e sua autoestima.
                     </p>
                 </details>
 
                 <details style="background: #fff5f5; border: 1.5px solid var(--color-danger);">
-                    <summary style="font-size: 0.85em; color: var(--color-danger); font-weight: bold;">🚨 O que fazer se ele descumprir?</summary>
-                    <p style="margin-top: 10px; font-size: 0.85em;"><b>🚨 Ligue para o 190 na hora!</b> O descumprimento gera prisão em flagrante. Guarde prints e registros de ligações como prova para o juiz.</p>
+                    <summary style="color: var(--color-danger); font-weight: bold;">🚨 O que fazer se ele descumprir?</summary>
+                    <p style="margin-top: 10px;"><b>🚨 Ligue para o 190 na hora!</b> O descumprimento gera prisão em flagrante. Guarde prints e registros de ligações como prova para o juiz.</p>
                 </details>
             </div>
         </details>
     
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>                   
     </div>
 
     <!-- SEÇÃO PLANO DE EMERGÊNCIA -->
     <div id="fuga" class="resultado">
-        <strong style="color: var(--color-primary); font-size: 1em; display: block; margin-bottom: 15px;">🧳 Plano de Emergência</strong>
+        <strong style="color: var(--color-primary); font-size: 1.05rem; display: block; margin-bottom: 15px;">🧳 Plano de Emergência</strong>
         
         <p style="margin-bottom: 12px;">Se precisar sair rapidamente, tente deixar preparado:</p>
-        <div style="line-height: 1.6; color: var(--text-main);">
+        <div style="line-height: 1.65; color: var(--text-main);">
             <strong style="color: var(--text-label);">❤️ Para você e seus filhos:</strong><br>
             ✔ <b>Documentos:</b> RG, CPF, Certidões de Nascimento e Casamento.<br>
             ✔ <b>Saúde/Escola:</b> Cartão de vacina e comprovante de matrícula dos filhos.<br>
@@ -660,32 +689,32 @@
             ✔ <b>Conforto:</b> Uma troca de roupa e o brinquedo favorito da criança (naninha).
         </div>
 
-        <div style="margin-top: 20px; padding: 12px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffcccc; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+        <div style="margin-top: 20px; padding: 12px; background: #fff5f5; border-radius: 8px; border: 1px solid #ffcccc; font-size: 0.94rem; color: #d9534f; line-height: 1.5;">
             ⚠️ <b>Fique alerta:</b> É comum que o agressor use os <b>filhos ou animais</b> para fazer ameaças e tentar forçar você a voltar. Não ceda a essa pressão e procure ajuda das autoridades imediatamente.
         </div>
 
         <div style="margin-top: 20px; padding-top: 5px;">
             <strong style="color: var(--text-label);">🐾 Se você tiver animais:</strong><br>
-            <div style="line-height: 1.6; color: var(--text-main); margin-top: 8px;">
+            <div style="line-height: 1.65; color: var(--text-main); margin-top: 8px;">
                 ✔ <b>Kit Básico:</b> Ração para 2 dias, água e coleira/caixa de transporte.<br>
                 ✔ <b>Provas:</b> Documentos do animal (se tiver) ou <b>fotos suas com o pet</b> no celular.<br>
                 ✔ <b>Segurança:</b> Combine com alguém de confiança para acolher o animal antes de você sair.<br>
                 ✔ <b>Jurídico:</b> No pedido da Medida Protetiva, peça para levar o animal com você!
             </div>
       
-            <p style="color:#d9534f; font-size:0.9em; margin-top: 12px; line-height: 1.4;">
+            <p style="color:#d9534f; font-size:0.94rem; margin-top: 12px; line-height: 1.5;">
                 ⚠️ Se não for possível levar, tente deixar o animal com alguém de confiança antes.
             </p>
         </div>
    
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
     
     <!-- SEÇÃO VARAS DE VIOLÊNCIA -->
     <div id="varas" class="resultado">
-        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.94rem; color: #d9534f; line-height: 1.5;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
             Procure o <b>Fórum</b> mais próximo ou uma <b>Delegacia</b>.
         </div>
@@ -693,14 +722,14 @@
         <p style="display: block; margin-bottom: 10px;">Unidades da Justiça que decidem sobre Medidas Protetivas e processos criminais. Se precisar de informações sobre seu processo, consulte os contatos oficiais.</p>
         <a href="https://portal.tjpe.jus.br/web/coordenadoria-da-mulher/varas" target="_blank" style="color: var(--color-primary); font-weight: bold; text-decoration: none; border: 1.5px solid var(--color-primary); padding: 12px; border-radius: 8px; display: block; text-align: center;">🔗 Ver telefones e endereços das Varas</a>
    
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
 
     <!-- SEÇÃO REDE DE APOIO -->
     <div id="rede" class="resultado">
-        <div style="background: #fff5f5; padding: 15px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 18px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+        <div style="background: #fff5f5; padding: 15px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 18px; font-size: 0.94rem; color: #d9534f; line-height: 1.5;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
             Procure o <b>Fórum</b> mais próximo ou uma <b>Delegacia</b>.
         </div>
@@ -709,7 +738,7 @@
         
         <details>
             <summary>📞 Ouvidorias e Denúncias</summary>
-            <p style="margin-top: 10px; line-height: 1.6;">
+            <p style="margin-top: 10px; line-height: 1.65;">
 - <b>Ouvidoria da Mulher do TJPE (Justiça):</b> 0800 281 2021 ou 159 (Denúncias de violência e dúvidas sobre seu processo).<br>
 - <b>Ouvidoria da Mulher do Estado (Sec. Mulher):</b> 0800 281 0107 (Denúncias e orientações sobre Rede de Apoio).<br>
 - <b>Disque 100 (Direitos Humanos):</b> Ligue 100 (Denúncias 24h de violência contra crianças, adolescentes e idosos - Lei Henry Borel).<br>
@@ -719,7 +748,7 @@
 
         <details style="margin-top: 5px;">
             <summary>🏨 Apoio Local, Crianças e Abrigamento</summary>
-            <p style="margin-top: 10px; line-height: 1.6;">
+            <p style="margin-top: 10px; line-height: 1.65;">
 - <b>Centros de Referência da Mulher:</b> Apoio psicológico e social em cada cidade.<br>
 - <b>Conselho Tutelar:</b> Proteção para crianças e adolescentes em situação de risco.<br>
 - <b>Abrigamento:</b> Se você não tiver para onde ir e estiver em risco, a rede estadual garante <b>🔒 sigilo absoluto</b> no acolhimento (com possibilidade de ir com seus filhos menores).<br>
@@ -729,7 +758,7 @@
 
         <details style="margin-top: 5px;">
             <summary>🏛️ Delegacias e Varas (PE)</summary>
-            <p style="margin-top: 10px; line-height: 1.6;">
+            <p style="margin-top: 10px; line-height: 1.65;">
 - <b>Delegacias da Mulher:</b> Atendimento 24h especializado.<br>
 - <b>Varas de Violência:</b> Onde o juiz decide sua proteção. Consulte os endereços de todo o estado no link abaixo.
             </p>
@@ -737,7 +766,7 @@
 
         <details style="margin-top: 5px;">
             <summary>🛰 Monitoramento (GPS)</summary>
-            <p style="margin-top: 10px; line-height: 1.6;">
+            <p style="margin-top: 10px; line-height: 1.65;">
 - <b>CEMER/CEMEP:</b> (81) 3184-2159 ou 0800 643 5510 (atendimento ao monitorado).<br>
 - <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura, caso não consiga contato com o CEMER.
             </p>
@@ -747,14 +776,14 @@
             🔗 Ver telefones e endereços de toda a Rede de Apoio (PE)
         </a>
    
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
 
     <!-- SEÇÃO DEFENSORIA PÚBLICA -->
     <div id="defensoria" class="resultado">
-        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.9em; color: #d9534f; line-height: 1.4;">
+        <div style="background: #fff5f5; padding: 12px; border-radius: 8px; border: 1px solid #ffcccc; margin-bottom: 15px; font-size: 0.94rem; color: #d9534f; line-height: 1.5;">
             ⚠️ <b>Se você estiver sem internet:</b><br>
             Tente contato com o número <b>0800 081 0129 ou com o WhatsApp</b>. Tente ligar se precisar de orientação jurídica urgente.
         </div>
@@ -762,7 +791,7 @@
         <p style="display: block; margin-bottom: 10px;"><b>🆓 Advogados gratuitos</b> para pedidos de medida protetiva, divórcio, guarda e pensão. É seu direito ter sua autonomia. Você não precisa de provas, na medida protetiva a palavra da mulher é suficiente!<br><br>
         ℹ️ <strong>Você sabia?</strong> O pedido de Medida Protetiva pode ser feito <strong>diretamente</strong> na Defensoria ou no Fórum, mesmo que você ainda não tenha ido à Polícia.</p>
 
-        <p style="line-height: 1.6;">
+        <p style="line-height: 1.65;">
             📱 <b>WhatsApp (Núcleo de Defesa da Mulher - NUDEM):</b> (81) 99488-2217<br>
             📞 <b>Dúvidas:</b> 0800 081 0129<br>
             📍 <b>Atendimento presencial:</b> Procure os núcleos da Defensoria Pública na sua cidade.
@@ -772,7 +801,7 @@
             🔗 Ver contatos, endereços e plantão
         </a>
    
-        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.95em;">
+        <button onclick="finalizarLeitura()" style="width:100%; padding:15px; margin-top:25px; border-radius:10px; border:1px solid var(--color-primary); background:white; color:var(--color-primary); font-weight:bold; cursor:pointer; font-size:0.98rem;">
             🌸 Entendi, voltar ao início
         </button>
     </div>
@@ -783,15 +812,15 @@
     <div class="alerta-seguranca"> 
         ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece disfarçado como <strong>Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
         <button type="button" id="btnInstalarApp" class="btn-instalar-discreto" onclick="instalarApp()">
-            📝 Salvar na tela inicial (como "Notas")
+            📝 Salvar como app
         </button>
     </div>
 
-    <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
-        <p style="font-size: 0.9em; line-height: 1.4; color: #777; margin-bottom: 14px; text-align: justify;">
+    <div class="aviso">
+        <p style="font-size: 0.9rem; line-height: 1.55; color: #777; margin-bottom: 14px; text-align: justify;">
             <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
         </p>
-        🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
+        🌸 <span class="satisfy">Desenvolvido por Belizza Araújo – Oficiala de Justiça do TJPE</span>
     </div>
 </div>
 
@@ -1133,7 +1162,7 @@ function carregarContatos() {
                     💬 Enviar Alerta de Socorro
                 </a>
                 
-                <button onclick="apagarContato(${index})" style="background:none;border:none;color:#999;font-size:0.8em;text-decoration:underline;margin-top:12px;cursor:pointer;">
+                <button onclick="apagarContato(${index})" style="background:none;border:none;color:#999;font-size:0.85em;text-decoration:underline;margin-top:12px;cursor:pointer;">
                     🗑️ Apagar contato
                 </button>
             </div>`;

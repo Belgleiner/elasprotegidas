@@ -163,6 +163,79 @@
     
     .alerta-seguranca { margin-top: 20px; padding: 15px; border-radius: 10px; background: #fff5f5; border: 1px solid #ffcccc; color: #d9534f; font-size: 0.8em; line-height: 1.4; font-weight: 500; }
     
+    /* Botão discreto de instalação disfarçada */
+    .btn-instalar-discreto {
+        display: none; /* Exibido via JS apenas se instalável e fora do modo app */
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 12px auto 0 auto;
+        background: #ffffff;
+        color: var(--text-label);
+        border: 1px solid #e6c2ca;
+        padding: 8px 14px;
+        border-radius: 99px;
+        font-size: 0.8em;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s ease;
+    }
+
+    .btn-instalar-discreto:hover {
+        background: var(--bg-box);
+        border-color: var(--color-primary);
+    }
+
+    /* Modal de instrução para iOS (Safari) */
+    .modal-ios-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 9998;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+    }
+
+    .modal-ios-box {
+        background: #ffffff;
+        border-radius: 16px;
+        max-width: 380px;
+        width: 100%;
+        padding: 20px;
+        text-align: left;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+        border-top: 5px solid var(--color-primary);
+        font-size: 0.88rem;
+        color: var(--text-main);
+    }
+
+    .modal-ios-box h3 {
+        margin: 0 0 10px 0;
+        color: var(--color-primary);
+        font-size: 1.05rem;
+    }
+
+    .modal-ios-box ol {
+        margin: 0 0 14px 0;
+        padding-left: 20px;
+        line-height: 1.6;
+    }
+
+    .btn-fechar-ios {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: var(--color-primary);
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
     .aviso { margin-top: 30px; font-size: 0.75em; color: #999; line-height: 1.5; cursor: pointer; }
     .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.2em; }
     
@@ -287,9 +360,9 @@
         Procure qualquer <b>UPA 24h</b> ou <b>Hospital Público</b>. O atendimento deve ser prioritário e sigiloso. Eles devem tratar ferimentos e fornecer a pílula do dia seguinte.<br><br>
 
         <strong>2. O que você recebe no atendimento:</strong><br>
-        • <b>Profilaxia (PEP):</b> Remédios contra infecções sexualmente transmissíveis — <b>⏰ ideal até 24h (limite máximo de 72h)</b>.<br>
-        • <b>Contracepção:</b> Prevenção de gravidez indesejada.<br>
-        • <b>Acolhimento:</b> Acolhimento e apoio psicológico.<br><br>
+- <b>Profilaxia (PEP):</b> Remédios contra infecções sexualmente transmissíveis — <b>⏰ ideal até 24h (limite máximo de 72h)</b>.<br>
+- <b>Contracepção:</b> Prevenção de gravidez indesejada.<br>
+- <b>Acolhimento:</b> Acolhimento e apoio psicológico.<br><br>
         
         <strong>🏥 Hospitais de Referência (SAVVIS)</strong><br>
         Equipes especializadas em vítimas de violência sexual:<br><br>
@@ -297,12 +370,12 @@
         <details>
             <summary>📍 <b>Recife (Unidades na Capital)</b></summary>
             <p style="margin-top: 10px; padding-left: 10px;">
-                • <b>Casa Amarela:</b> <br>Hosp. Agamenon Magalhães (HAM) <br> 📞 (81) 3184-1720<br>
-                • <b>Cidade Universitária:</b> <br>Hosp. das Clínicas (HC-UFPE) <br> 📞 (81) 2126-3633<br>
-                • <b>Coelhos:</b> <br>IMIP (CAM) <br> 📞 (81) 2122-4100<br>
-                • <b>Curado:</b> <br>Hosp. da Mulher (Sony Santos) <br> 📞 (81) 2011-0100<br>
-                • <b>Ibura:</b> <br>Policlínica Arnaldo Marques <br> 📞 (81) 3355-1815<br>
-                • <b>Iputinga:</b> <br>Hosp. Barão de Lucena (HBL) <br> 📞 (81) 3184-6400
+- <b>Casa Amarela:</b> <br>Hosp. Agamenon Magalhães (HAM) <br> 📞 (81) 3184-1720<br>
+- <b>Cidade Universitária:</b> <br>Hosp. das Clínicas (HC-UFPE) <br> 📞 (81) 2126-3633<br>
+- <b>Coelhos:</b> <br>IMIP (CAM) <br> 📞 (81) 2122-4100<br>
+- <b>Curado:</b> <br>Hosp. da Mulher (Sony Santos) <br> 📞 (81) 2011-0100<br>
+- <b>Ibura:</b> <br>Policlínica Arnaldo Marques <br> 📞 (81) 3355-1815<br>
+- <b>Iputinga:</b> <br>Hosp. Barão de Lucena (HBL) <br> 📞 (81) 3184-6400
             </p>
         </details>
 
@@ -311,8 +384,8 @@
         <details>
             <summary>📍 <b>Região Metropolitana (RMR)</b></summary>
             <p style="margin-top: 10px; padding-left: 10px;">
-                • <b>Jaboatão:</b> <br>Hosp. Memorial Jaboatão (Centro) <br> 📞 (81) 3482-9888<br>
-                • <b>Olinda:</b> <br>Hosp. Tricentenário (Bairro Novo) <br> 📞 (81) 3429-4577 / 98160-5928
+- <b>Jaboatão:</b> <br>Hosp. Memorial Jaboatão (Centro) <br> 📞 (81) 3482-9888<br>
+- <b>Olinda:</b> <br>Hosp. Tricentenário (Bairro Novo) <br> 📞 (81) 3429-4577 / 98160-5928
             </p>
         </details>
 
@@ -321,8 +394,8 @@
         <details>
             <summary>📍 <b>Zona da Mata (Norte e Sul)</b></summary>
             <p style="margin-top: 10px; padding-left: 10px;">
-                • <b>Limoeiro:</b> <br>Hosp. Regional José Fernandes Salsa <br> 📞 (81) 99661-0320<br>
-                • <b>Palmares:</b> <br>Hosp. Regional Dr. Silvio Magalhães <br> 📞 (87) 3661-8471
+- <b>Limoeiro:</b> <br>Hosp. Regional José Fernandes Salsa <br> 📞 (81) 99661-0320<br>
+- <b>Palmares:</b> <br>Hosp. Regional Dr. Silvio Magalhães <br> 📞 (87) 3661-8471
             </p>
         </details>
 
@@ -331,8 +404,8 @@
         <details>
             <summary>📍 <b>Agreste</b></summary>
             <p style="margin-top: 10px; padding-left: 10px;">
-                • <b>Caruaru:</b> <br>Hosp. Jesus Nazareno (FUSAM) <br> 📞 (81) 3719-9333<br>
-                • <b>Garanhuns:</b> <br>Hosp. Regional Dom Moura <br> 📞 (87) 3761-8111
+- <b>Caruaru:</b> <br>Hosp. Jesus Nazareno (FUSAM) <br> 📞 (81) 3719-9333<br>
+- <b>Garanhuns:</b> <br>Hosp. Regional Dom Moura <br> 📞 (87) 3761-8111
             </p>
         </details>
 
@@ -341,12 +414,12 @@
         <details>
             <summary>📍 <b>Sertão</b></summary>
             <p style="margin-top: 10px; padding-left: 10px;">
-                • <b>Afogados da Ingazeira:</b> Hosp. Regional Emília Câmara <br> 📞 (87) 3838-8868<br>
-                • <b>Arcoverde:</b> <br>Hosp. Regional Ruy de Barros Correia <br> 📞 (87) 3821-8318<br>
-                • <b>Ouricuri:</b> <br>Hosp. Regional Fernando Bezerra <br> 📞 (87) 3874-4844<br>
-                • <b>Petrolina:</b> <br>Hosp. Dom Malan <br> 📞 (87) 3142-0900<br>
-                • <b>Salgueiro:</b> <br>Hosp. Regional Inácio de Sá <br> 📞 (87) 3871-8302<br>
-                • <b>Serra Talhada:</b> <br>Hosp. Prof. Agamenon Magalhães (HOSPAM) <br> 📞 (87) 3831-9600
+- <b>Afogados da Ingazeira:</b> Hosp. Regional Emília Câmara <br> 📞 (87) 3838-8868<br>
+- <b>Arcoverde:</b> <br>Hosp. Regional Ruy de Barros Correia <br> 📞 (87) 3821-8318<br>
+- <b>Ouricuri:</b> <br>Hosp. Regional Fernando Bezerra <br> 📞 (87) 3874-4844<br>
+- <b>Petrolina:</b> <br>Hosp. Dom Malan <br> 📞 (87) 3142-0900<br>
+- <b>Salgueiro:</b> <br>Hosp. Regional Inácio de Sá <br> 📞 (87) 3871-8302<br>
+- <b>Serra Talhada:</b> <br>Hosp. Prof. Agamenon Magalhães (HOSPAM) <br> 📞 (87) 3831-9600
             </p>
         </details>
 
@@ -403,14 +476,14 @@
     <summary>🔍 Tipos (Lei Maria da Penha e Perseguição)</summary>
     <div style="margin-top: 10px;">
         <p style="margin-top: 0;">
-            • <b>Psicológica:</b> Humilhação, insultos, ameaças, chantagem e controle.<br>
-            • <b>Perseguição (<i>Stalking</i>):</b> Vigiar, seguir na rua/trabalho ou insistir em mensagens tirando sua paz.<br>
-            • <b>Patrimonial:</b> Quebrar objetos, rasgar documentos ou reter seu dinheiro.<br>
-            • <b>Física:</b> Empurrões, tapas, socos, apertões ou qualquer agressão ao seu corpo.<br>
-            • <b>Sexual:</b> Forçar relação ou impedir o uso de métodos contraceptivos.<br>
-            • <b>Moral:</b> Calúnia, difamação ou injúria — mentiras e ofensas à sua honra.<br>
-            • <b>Vicária:</b> Ameaçar ou atingir filhos, familiares ou animais para ferir você.<br>
-            • <b>Digital:</b> Vazar fotos/vídeos íntimos, invadir contas ou rastrear seu celular.
+- <b>Psicológica:</b> Humilhação, insultos, ameaças, chantagem e controle.<br>
+- <b>Perseguição (<i>Stalking</i>):</b> Vigiar, seguir na rua/trabalho ou insistir em mensagens tirando sua paz.<br>
+- <b>Patrimonial:</b> Quebrar objetos, rasgar documentos ou reter seu dinheiro.<br>
+- <b>Física:</b> Empurrões, tapas, socos, apertões ou qualquer agressão ao seu corpo.<br>
+- <b>Sexual:</b> Forçar relação ou impedir o uso de métodos contraceptivos.<br>
+- <b>Moral:</b> Calúnia, difamação ou injúria — mentiras e ofensas à sua honra.<br>
+- <b>Vicária:</b> Ameaçar ou atingir filhos, familiares ou animais para ferir você.<br>
+- <b>Digital:</b> Vazar fotos/vídeos íntimos, invadir contas ou rastrear seu celular.
         </p>
 
         <div style="background-color: #eef6ff; border-left: 4px solid #2b7de9; border-radius: 8px; padding: 10px; margin: 10px 0; font-size: 0.92em;">
@@ -428,9 +501,9 @@
         <p>A violência dentro de casa quase nunca começa com um tapa. Ela costuma funcionar como uma roda que gira e se repete, ficando mais rápida e perigosa a cada volta:</p>
 
         <p><b>⚠️ As 3 fases do ciclo:</b><br>
-        • <b>1. 🌩️ Tensão:</b> Clima pesado em casa, irritação constante, ciúmes, críticas e medo de "pisar em ovos" para não provocar briga.<br>
-        • <b>2. 💥 Explosão:</b> O descontrole acontece — pode ser agressão física, xingamentos, ameaças, humilhação ou quebrar objetos.<br>
-        • <b>3. 💐 Lua de Mel:</b> Ele pede perdão, chora, promete mudar, dá presentes ou tenta colocar a culpa do que fez em você ou no estresse.</p>
+- <b>1. 🌩️ Tensão:</b> Clima pesado em casa, irritação constante, ciúmes, críticas e medo de "pisar em ovos" para não provocar briga.<br>
+- <b>2. 💥 Explosão:</b> O descontrole acontece — pode ser agressão física, xingamentos, ameaças, humilhação ou quebrar objetos.<br>
+- <b>3. 💐 Lua de Mel:</b> Ele pede perdão, chora, promete mudar, dá presentes ou tenta colocar a culpa do que fez em você ou no estresse.</p>
 
         <p style="margin-bottom: 0;"><b>💡 Dica da Oficiala:</b> Na fase da "Lua de Mel", muitas mulheres acreditam na mudança e desistem do pedido de ajuda. Lembre-se: sem tratamento ou intervenção da Justiça, o ciclo volta a girar — e cada vez mais rápido. Guarde prints, áudios e fotos com alguém de confiança antes de apagar do seu celular.</p>
     </div>
@@ -442,9 +515,9 @@
                 Ordem judicial para sua proteção. Pode afastar o agressor do lar e proibir contato. Se ele descumprir, <b>🚨 pode ser preso</b>.<br><br>
             
                 <strong style="color: #d9534f;">⚠️ Informações importantes:</strong><br>
-                • <b>⏰ Prazo Urgente:</b> Após o pedido, o juiz tem até <b>48 horas</b> para decidir sobre a sua proteção.<br>
-                • <b>🆓 100% Gratuito e Sem Burocracia:</b> Você <b>NÃO precisa de B.O.</b> anterior, nem de advogado nesta etapa, nem de fotos ou testemunhas para pedir.<br>
-                • <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
+- <b>⏰ Prazo Urgente:</b> Após o pedido, o juiz tem até <b>48 horas</b> para decidir sobre a sua proteção.<br>
+- <b>🆓 100% Gratuito e Sem Burocracia:</b> Você <b>NÃO precisa de B.O.</b> anterior, nem de advogado nesta etapa, nem de fotos ou testemunhas para pedir.<br>
+- <b>Sua Voz:</b> Em casos de violência doméstica, a sua palavra é suficiente para o juiz decidir!<br>
                 <div style="background: #f0f7ff; padding: 12px; border-radius: 8px; border: 1px solid #cce5ff; margin-top: 15px; font-size: 0.9em; color: #004085; line-height: 1.4;">
                     <strong>📸 Dica sobre Fotos e Provas:</strong><br>
                     Embora sua palavra seja suficiente, fotos de <b>hematomas, objetos quebrados, registros de perseguição ou prints de ameaças</b> fortalecem muito o pedido. 
@@ -525,9 +598,9 @@
                     <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🧸 E se meus filhos sofrerem ameaças ou agressões? (Lei Henry Borel)</summary>
                     <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
                         A Lei Henry Borel (Lei 14.344/2022) garante medidas protetivas específicas e urgentes para crianças e adolescentes vítimas de violência doméstica e familiar:<br><br>
-                        • <b>Proteção direta aos filhos:</b> O juiz pode proibir o agressor de se aproximar da criança, da escola e de locais que ela frequenta, além de suspender visitas ou o poder familiar.<br>
-                        • <b>Afastamento imediato:</b> Assim como na Lei Maria da Penha, o agressor pode ser afastado do lar para proteger os filhos.<br>
-                        • <b>Denúncia anônima (Disque 100):</b> Qualquer pessoa pode denunciar violência contra crianças pelo <b>Disque 100</b> ou procurar o Conselho Tutelar.<br><br>
+- <b>Proteção direta aos filhos:</b> O juiz pode proibir o agressor de se aproximar da criança, da escola e de locais que ela frequenta, além de suspender visitas ou o poder familiar.<br>
+- <b>Afastamento imediato:</b> Assim como na Lei Maria da Penha, o agressor pode ser afastado do lar para proteger os filhos.<br>
+- <b>Denúncia anônima (Disque 100):</b> Qualquer pessoa pode denunciar violência contra crianças pelo <b>Disque 100</b> ou procurar o Conselho Tutelar.<br><br>
                         <b>💡 Dica da Oficiala:</b> Se o agressor ameaça, agride ou manipula as crianças para te atingir, informe isso expressamente ao pedir sua Medida Protetiva para que o juiz proteja vocês juntos.
                     </div>
                 </details>
@@ -546,9 +619,9 @@
                     <summary style="font-size: 0.85em; color: #d81b60; font-weight: bold;">🐾 E os animais de estimação?</summary>
                     <div style="margin-top: 10px; font-size: 0.85em; line-height: 1.6;">
                         A Lei Maria da Penha também protege seus animais! Se ele ameaça o pet para te atingir, isso é crime (Lei 15.392/2026). A Justiça permite:<br>
-                        • <b>Distância do pet:</b> A medida protetiva agora impede que o agressor chegue perto de você e também do seu animal de estimação.<br>
-                        • <b>Guarda por segurança:</b> Em casos de violência, quem fica com o bicho não é decidido pelo valor do animal, mas sim para garantir a segurança da vítima e evitar chantagens.<br>
-                        • <b>Maus-tratos são provas:</b> Agressões, ameaças ou o sumiço do pet servem como provas na justiça para mostrar que o agressor é perigoso e reforçar a sua proteção.<br><br>
+- <b>Distância do pet:</b> A medida protetiva agora impede que o agressor chegue perto de você e também do seu animal de estimação.<br>
+- <b>Guarda por segurança:</b> Em casos de violência, quem fica com o bicho não é decidido pelo valor do animal, mas sim para garantir a segurança da vítima e evitar chantagens.<br>
+- <b>Maus-tratos são provas:</b> Agressões, ameaças ou o sumiço do pet servem como provas na justiça para mostrar que o agressor é perigoso e reforçar a sua proteção.<br><br>
                         <b>💡 Dica da Oficiala:</b> Ao pedir a Medida Protetiva, <b>peça expressamente para levar o animal com você ou para que o Oficial acompanhe a retirada dele</b>. 
                     </div>
                 </details>
@@ -637,36 +710,36 @@
         <details>
             <summary>📞 Ouvidorias e Denúncias</summary>
             <p style="margin-top: 10px; line-height: 1.6;">
-                • <b>Ouvidoria da Mulher do TJPE (Justiça):</b> 0800 281 2021 ou 159 (Denúncias de violência e dúvidas sobre seu processo).<br>
-                • <b>Ouvidoria da Mulher do Estado (Sec. Mulher):</b> 0800 281 0107 (Denúncias e orientações sobre Rede de Apoio).<br>
-                • <b>Disque 100 (Direitos Humanos):</b> Ligue 100 (Denúncias 24h de violência contra crianças, adolescentes e idosos - Lei Henry Borel).<br>
-                • <b>Patrulha Maria da Penha:</b> Ligue 190 (Fiscalização da sua medida protetiva).
+- <b>Ouvidoria da Mulher do TJPE (Justiça):</b> 0800 281 2021 ou 159 (Denúncias de violência e dúvidas sobre seu processo).<br>
+- <b>Ouvidoria da Mulher do Estado (Sec. Mulher):</b> 0800 281 0107 (Denúncias e orientações sobre Rede de Apoio).<br>
+- <b>Disque 100 (Direitos Humanos):</b> Ligue 100 (Denúncias 24h de violência contra crianças, adolescentes e idosos - Lei Henry Borel).<br>
+- <b>Patrulha Maria da Penha:</b> Ligue 190 (Fiscalização da sua medida protetiva).
             </p>
         </details>
 
         <details style="margin-top: 5px;">
             <summary>🏨 Apoio Local, Crianças e Abrigamento</summary>
             <p style="margin-top: 10px; line-height: 1.6;">
-                • <b>Centros de Referência da Mulher:</b> Apoio psicológico e social em cada cidade.<br>
-                • <b>Conselho Tutelar:</b> Proteção para crianças e adolescentes em situação de risco.<br>
-                • <b>Abrigamento:</b> Se você não tiver para onde ir e estiver em risco, a rede estadual garante <b>🔒 sigilo absoluto</b> no acolhimento (com possibilidade de ir com seus filhos menores).<br>
-                • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura.
+- <b>Centros de Referência da Mulher:</b> Apoio psicológico e social em cada cidade.<br>
+- <b>Conselho Tutelar:</b> Proteção para crianças e adolescentes em situação de risco.<br>
+- <b>Abrigamento:</b> Se você não tiver para onde ir e estiver em risco, a rede estadual garante <b>🔒 sigilo absoluto</b> no acolhimento (com possibilidade de ir com seus filhos menores).<br>
+- <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura.
             </p>
         </details>
 
         <details style="margin-top: 5px;">
             <summary>🏛️ Delegacias e Varas (PE)</summary>
             <p style="margin-top: 10px; line-height: 1.6;">
-                • <b>Delegacias da Mulher:</b> Atendimento 24h especializado.<br>
-                • <b>Varas de Violência:</b> Onde o juiz decide sua proteção. Consulte os endereços de todo o estado no link abaixo.
+- <b>Delegacias da Mulher:</b> Atendimento 24h especializado.<br>
+- <b>Varas de Violência:</b> Onde o juiz decide sua proteção. Consulte os endereços de todo o estado no link abaixo.
             </p>
         </details>
 
         <details style="margin-top: 5px;">
             <summary>🛰 Monitoramento (GPS)</summary>
             <p style="margin-top: 10px; line-height: 1.6;">
-                • <b>CEMER/CEMEP:</b> (81) 3184-2159 ou 0800 643 5510 (atendimento ao monitorado).<br>
-                • <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura, caso não consiga contato com o CEMER.
+- <b>CEMER/CEMEP:</b> (81) 3184-2159 ou 0800 643 5510 (atendimento ao monitorado).<br>
+- <b>Secretarias Municipais:</b> Atendimento direto na sua prefeitura, caso não consiga contato com o CEMER.
             </p>
         </details>
 
@@ -708,7 +781,10 @@
     <div id="fluxoFuga" class="resultado"></div>  
 
     <div class="alerta-seguranca"> 
-        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece como <strong>Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
+        ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece disfarçado como <strong>Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
+        <button type="button" id="btnInstalarApp" class="btn-instalar-discreto" onclick="instalarApp()">
+            📝 Salvar na tela inicial (como "Notas")
+        </button>
     </div>
 
     <div class="aviso" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
@@ -716,6 +792,20 @@
             <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
         </p>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo - Oficiala de Justiça do TJPE</span>
+    </div>
+</div>
+
+<!-- Modal de instrução para iOS (iPhone / iPad) -->
+<div id="modalIOS" class="modal-ios-overlay" onclick="fecharModalIOS(event)">
+    <div class="modal-ios-box">
+        <h3>📝 Salvar como "Notas" (iPhone/iPad)</h3>
+        <p style="margin-top: 0;">Para guardar este guia disfarçado como <strong>Notas</strong> na tela inicial do seu aparelho:</p>
+        <ol>
+            <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima) na barra do Safari.</li>
+            <li>Role as opções e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+            <li>Confirme tocando em <strong>"Adicionar"</strong> (ele aparecerá com o nome <strong>Notas</strong>).</li>
+        </ol>
+        <button type="button" class="btn-fechar-ios" onclick="fecharModalIOS()">Entendi</button>
     </div>
 </div>
 
@@ -734,6 +824,50 @@
 </div>
 
 <script>
+// --- CONTROLE DE INSTALAÇÃO DISCRETA ---
+let eventoInstalacaoPWA = null;
+
+function estaEmModoApp() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function ehDispositivoIOS() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalacaoPWA = e;
+    if (!estaEmModoApp()) {
+        document.getElementById('btnInstalarApp').style.display = 'inline-flex';
+    }
+});
+
+window.addEventListener('appinstalled', () => {
+    eventoInstalacaoPWA = null;
+    document.getElementById('btnInstalarApp').style.display = 'none';
+});
+
+async function instalarApp() {
+    if (eventoInstalacaoPWA) {
+        eventoInstalacaoPWA.prompt();
+        const escolha = await eventoInstalacaoPWA.userChoice;
+        if (escolha.outcome === 'accepted') {
+            document.getElementById('btnInstalarApp').style.display = 'none';
+        }
+        eventoInstalacaoPWA = null;
+    } else if (ehDispositivoIOS()) {
+        document.getElementById('modalIOS').style.display = 'flex';
+    }
+}
+
+function fecharModalIOS(event) {
+    if (!event || event.target.id === 'modalIOS') {
+        document.getElementById('modalIOS').style.display = 'none';
+    }
+}
+
+// --- FUNÇÕES ORIGINAIS ---
 const passosFuga = [ 
     "Respire fundo. Você não está sozinha e este é o primeiro passo para sua segurança.", 
     "Pegue celular, documentos e chaves.", 
@@ -1020,7 +1154,12 @@ function apagarContato(index) {
     } 
 }
 
-window.onload = carregarContatos;
+window.addEventListener('DOMContentLoaded', () => {
+    carregarContatos();
+    if (ehDispositivoIOS() && !estaEmModoApp()) {
+        document.getElementById('btnInstalarApp').style.display = 'inline-flex';
+    }
+});
 
 function sairRapido() {
     const container = document.querySelector('.container');
@@ -1028,6 +1167,9 @@ function sairRapido() {
     
     const botaoSair = document.querySelector('.sair');
     if(botaoSair) botaoSair.style.display = 'none';
+
+    const modalIOS = document.getElementById('modalIOS');
+    if(modalIOS) modalIOS.style.display = 'none';
 
     if (navigator.onLine) {
         window.location.replace("https://www.google.com/search?q=receita+de+bolo+simples");

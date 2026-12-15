@@ -173,7 +173,7 @@
         font-weight: 500; 
     }
     
-    /* Botão discreto de instalação disfarçada (tamanho ampliado) */
+    /* Botão discreto de instalação disfarçada */
     .btn-instalar-discreto {
         display: none; /* Exibido via JS apenas se instalável e fora do modo app */
         align-items: center;
@@ -248,16 +248,17 @@
         font-family: inherit;
     }
 
+    /* Rodapé padronizado com os outros apps */
     .aviso { 
         margin-top: 30px; 
-        font-size: 0.86rem; 
-        color: #777; 
-        line-height: 1.55; 
+        font-size: 0.85em; 
+        color: #999; 
+        line-height: 1.5; 
         cursor: pointer; 
         border-top: 1px solid #eeeeee; 
         padding-top: 18px;
     }
-    .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.25em; }
+    .satisfy { font-family: 'Satisfy', cursive; color: var(--color-primary); font-size: 1.15em; }
     
     details { 
         background: white; 
@@ -811,13 +812,13 @@
 
     <div class="alerta-seguranca"> 
         ⚠️ <strong>Dica de segurança:</strong> Prefira usar navegação anônima e apague o histórico do navegador após sair deste site. Baixado como app, ele aparece disfarçado como <strong>Notas</strong>. Para sair rápido, use o botão no topo ou pressione <strong>ESC</strong> duas vezes no teclado.
-      <br>  <button type="button" id="btnInstalarApp" class="btn-instalar-discreto" onclick="instalarApp()">
+        <button type="button" id="btnInstalarApp" class="btn-instalar-discreto" onclick="instalarApp()">
             📝 Salvar como app
         </button>
     </div>
 
     <div class="aviso">
-        <p style="font-size: 0.9rem; line-height: 1.55; color: #777; margin-bottom: 14px; text-align: justify;">
+        <p style="line-height: 1.5; color: #999; margin-bottom: 10px; text-align: justify;">
             <b>⚠️ O que este app faz e não faz:</b> Este é um guia informativo independente desenvolvido para facilitar o acesso à informação. Ele <b>não</b> acompanha andamento processual, <b>não</b> consulta intimações ou audiências e <b>não</b> substitui o atendimento oficial dos órgãos públicos ou da Defensoria. <b>Em caso de perigo iminente, ligue sempre para o 190</b>.
         </p>
         🌸 <span class="satisfy">Desenvolvido por Belizza Araújo – Oficiala de Justiça do TJPE</span>

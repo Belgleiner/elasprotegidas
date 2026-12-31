@@ -1,4 +1,4 @@
-const cacheName = 'notas-v2';
+const cacheName = 'notas-v3';
 // Lista de arquivos que serão salvos no celular para funcionar offline
 const assets = [
   './',
